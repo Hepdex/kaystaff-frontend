@@ -18,11 +18,17 @@
 .dashboardLinks a{
     display: flex;
     align-items: center;
-    padding: 25px 15px;
+    padding: 10px 15px;
     color: #fff;
     text-decoration: none;
     font-size: 15px;
     font-weight: 500;
+    margin: 25px 0;
+}
+.dashboardLinks a.active{
+    background-color: #fff;
+    color: #001a4c;
+    border-radius: 10px;
 }
 .headUser{
     display: flex;

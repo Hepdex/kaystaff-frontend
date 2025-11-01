@@ -1,6 +1,6 @@
 import styles from "../Styles/Dashboard.module.css";
 import Logo from "../Components/Logo";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { FaRegBell } from "react-icons/fa";
 import { MdOutlineDashboard } from "react-icons/md";
 import { HiOutlineBriefcase } from "react-icons/hi";
@@ -12,8 +12,6 @@ import { FiSend } from "react-icons/fi";
 import { AiOutlineMessage } from "react-icons/ai";
 import EmailAvatar from "./EmailAvatar";
 import { Outlet} from "react-router-dom";
-
-
 
 export default function Dashboard(props){
     
@@ -33,14 +31,51 @@ export default function Dashboard(props){
             <div className={styles.sideBar}>
                 
                     <div className={styles.dashboardLinks}>
-                        <Link to="/dashboard"> <MdOutlineDashboard fontSize={20}/> <p> Dashboard</p></Link>
-                         <Link to="/dashboard/post-job"><FiSend fontSize={20}/> <p> Post Jobs</p></Link>
-                        <Link to="/dashboard/jobs"> <HiOutlineBriefcase fontSize={20}/> <p> Jobs</p></Link>
-                        <Link to="/dashboard/candidates"><TbUserSquareRounded fontSize={20}/> <p> Candidates</p></Link>
-                         <Link to="/dashboard/applications"><FaRegFileAlt fontSize={20}/> <p>Applications</p></Link>
-                         <Link to="/dashboard/requirements"><MdOutlineEditNote fontSize={28}/> <p>Requiremets</p></Link>
-                         <Link to="/dashboard/messages"><AiOutlineMessage fontSize={20}/> <p>Messages</p></Link>
-                        <Link onClick={props.logOut}><IoLogOutOutline fontSize={22}/> <p> Sign Out</p></Link>
+                        <NavLink
+                        className={({ isActive }) =>
+                        isActive ? `${styles.active}` : ""
+                        }
+                         to="/dashboard" end> <MdOutlineDashboard fontSize={20}/> <p> Dashboard</p>
+                         </NavLink>
+
+                        <NavLink 
+                        className={({ isActive }) =>
+                        isActive ? `${styles.active}` : ""
+                        }
+                        to="/dashboard/post-job" end><FiSend fontSize={20}/> <p> Post Jobs</p>
+                        </NavLink>
+
+                        <NavLink
+                          className={({ isActive }) =>
+                        isActive ? `${styles.active}` : ""
+                        }
+                         to="/dashboard/jobs" end> <HiOutlineBriefcase fontSize={20}/> <p> Jobs</p>
+                         </NavLink>
+
+                        <NavLink className={({ isActive }) =>
+                        isActive ? `${styles.active}` : ""
+                        } to="/dashboard/candidates" end><TbUserSquareRounded fontSize={20}/> <p> Candidates</p>
+                        </NavLink>
+
+                        <NavLink 
+                            className={({ isActive }) =>
+                        isActive ? `${styles.active}` : ""
+                        }
+                        to="/dashboard/applications" end><FaRegFileAlt fontSize={20}/> <p>Applications</p>
+                        </NavLink>
+
+                        <NavLink className={({ isActive }) =>
+                        isActive ? `${styles.active}` : ""
+                        } to="/dashboard/requirements" end><MdOutlineEditNote fontSize={28}/> <p>Requiremets</p>
+                        </NavLink>
+
+                        <NavLink className={({ isActive }) =>
+                        isActive ? `${styles.active}` : ""
+                        } to="/dashboard/messages" end><AiOutlineMessage fontSize={20}/> <p>Messages</p></NavLink>
+
+                        <NavLink className={({ isActive }) =>
+                        isActive ? `` : ""
+                        }  onClick={props.logOut}><IoLogOutOutline fontSize={22}/> <p> Sign Out</p></NavLink>
                     </div>
             </div>
 
