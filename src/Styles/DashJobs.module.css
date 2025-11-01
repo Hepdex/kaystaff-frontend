@@ -1,0 +1,234 @@
+.container {
+  background-color: #f7f8fa;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #111;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 0.95rem;
+  margin-top: 0.2rem;
+}
+
+.breadcrumb {
+  color: #555;
+  font-size: 0.9rem;
+}
+.breadcrumb span {
+  margin: 0 5px;
+}
+
+/* Filter Tabs */
+.filterBar {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.filterTabs {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.tab {
+  border: 1px solid #ddd;
+  background: #fff;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: #f1f1f1;
+}
+
+.active {
+  background: #f2ebff;
+  color: #7e3af2;
+  border-color: #7e3af2;
+}
+
+.addBtn {
+  background: #7e3af2;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  cursor: pointer;
+}
+
+/* Search + Filter */
+.searchFilter {
+  display: flex;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.searchBox {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  gap: 0.4rem;
+}
+
+.searchBox input {
+  border: none;
+  outline: none;
+  flex: 1;
+  font-size: 0.9rem;
+}
+
+.filterBtn {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+/* Table */
+.tableContainer {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.8rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  overflow-y: auto;
+   height: 60vh;
+}
+
+.tableHeader {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr 0.5fr;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #666;
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid #eee;
+}
+
+.tableRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr 1.5fr 0.5fr;
+  align-items: center;
+  font-size: 0.9rem;
+  padding: 0.7rem 0.8rem;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  position: relative;
+}
+/* .tableRow:hover {
+  background-color: #f7f7f787;
+} */
+
+.jobInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.jobTitle {
+  font-weight: 600;
+  color: #111;
+}
+
+.jobMeta {
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.jobStatus {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #333;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #999;
+  border-radius: 50%;
+}
+
+.jobApps,
+.jobDept,
+.jobDate {
+  color: #222;
+}
+
+.more {
+  text-align: right;
+  font-weight: 600;
+  cursor: pointer;
+  transform: translateY(-53px);
+  display: inline-block;
+  position: absolute;
+  right: 20px;
+  width: 15%;
+  padding: 10px 0;
+}
+
+/* Footer */
+.tableFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.8rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.pagination {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pageBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 1px solid #ddd;
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.pageBtn:hover {
+  background: #f8f8f8;
+}

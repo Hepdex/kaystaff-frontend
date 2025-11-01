@@ -1,0 +1,19 @@
+.button{
+    padding: 14px 20px;
+    border: none;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    background-color: #001a4c;
+    border-radius: 3px;
+    color: #fff;
+    font-weight: 600;
+}
+
+@media screen and (max-width: 700px){
+    .button{
+         font-size: 12px;
+          font-weight: 500;
+    }
+   
+}

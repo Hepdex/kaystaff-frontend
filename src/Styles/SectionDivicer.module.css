@@ -1,0 +1,110 @@
+.sectionBox{
+    padding: 0 80px;
+    padding-top: 150px;
+    background: #f0f8ff;
+    padding-bottom: 20px;
+    background-image: url("../assets/pattern2.svg");
+    background-position: right;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.sectionBox h1 {
+    font-size: 35px;
+    font-weight: 600;
+    text-align: center;
+}
+.sectionBox p{
+    font-weight: 500;
+    margin: 15px 0;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 400;
+    font-size: 18px;
+}
+.mainInp{
+    width: 70%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 60px auto;
+}
+.inpBox, .inpBox2{
+    width: 100%;
+}
+.inpBox2{
+    margin-left: 8px;
+    margin-right: 8px;
+}
+.inpBox input, .inpBox2 input{
+    width: 100%;
+    padding: 20px 20px;
+    font-family: inherit;
+    font-size: 15px;
+    border-radius: 5px;
+    border: 1px solid #001a4c;
+}
+.inpBox input:focus, .inpBox2 input:focus{
+    border: 1px solid #001a4c;
+    outline: none;
+}
+.inpBox2 input{
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+.inpBox button{
+    display: flex;
+    align-items: center;
+    background-color: #001a4c;
+    width: 50%;
+    padding: 18px 30px;
+    font-size: 15px;
+    color: #fff;
+     border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    cursor: pointer;
+    border: none;
+}
+.inpBox button:hover{
+    background-color: #0b3074;
+}
+
+@media screen and (max-width: 700px){
+    .sectionBox h1{
+        font-size: 25px;
+    }
+    .sectionBox p{
+        font-size: 14px;
+    }
+    .sectionBox{
+        background-image: unset;
+        padding: 0 20px;
+        padding-top: 120px;
+        padding-bottom: 20px;
+    }
+    .mainInp{
+        width: 100%;
+        display: block;
+        margin: 20px 0;
+    }
+    .inpBox{
+        margin-bottom: 13px;
+    }
+    .inpBox input, .inpBox2 input{
+        font-size: 14px;
+        border-radius: 5px;
+    }
+    .inpBox button{
+        width: 100%;
+        font-size: 15px;
+       justify-content: center;
+       margin-top: 14px;
+       border-radius: 5px;
+    }
+    .inpBox svg{
+        font-size: 18px;
+    }
+    .inpBox2{
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

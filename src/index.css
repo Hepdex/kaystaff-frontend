@@ -1,0 +1,26 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body{
+  font-family: "Epilogue", sans-serif;
+}
+.active {
+    display: inline-block;
+    font-weight: 600;
+    padding: 10px 20px;
+    color: #123794 !important;
+    text-decoration: none;
+    border-bottom: 3px solid #fd0041;
+}
+
+@media screen and (max-width: 700px){
+  .active{
+    border-bottom: none;
+  }
+  
+}
+
+
+

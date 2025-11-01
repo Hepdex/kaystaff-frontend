@@ -1,0 +1,84 @@
+.stepsBox{
+    padding: 70px 60px;
+    background-color: #fff;
+    background-image: url("../assets/pattern2.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+.stepsHead{
+    text-align: center;
+}
+.stepsHead h2{
+    font-size: 35px;
+}
+.stepsHead p{
+    padding: 10px;
+    width: 70%;
+    margin: 0px auto;
+    font-size: 18px;
+    line-height: 26px;
+    margin-bottom: 40px;
+}
+.stepCardBox{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 30px;
+}
+.stepCard{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #001a4c;
+    padding: 20px 30px;
+    width: 100%;
+    margin: 0 auto;
+    border-radius: 20px;   
+}
+.stepNumber{
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 10px;
+}
+.stepNumber p {
+    color: #fd0041;
+    font-size: 35px;
+    font-weight: 700;
+}
+.stepText h2 {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+.stepText p{
+    color: #eee;
+}
+
+@media screen and (max-width: 700px){
+    .stepCardBox{
+         display: block;
+    }
+    .stepsHead p{
+        width: 100%;
+    }
+    .stepsBox{
+        padding: 40px 15px;
+    }
+    .stepsHead h2{
+        font-size: 24px;
+    }
+     .stepsHead p{
+        font-size: 15px;
+    }
+    .stepCard{
+        margin: 15px 0;
+    }
+    .stepText h2{
+        font-size: 15px;
+    }
+    .stepNumber p{
+        font-size: 19px;
+    }
+    .stepText p{
+        font-size: 12px;
+    }
+}

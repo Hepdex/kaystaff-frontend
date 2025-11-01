@@ -1,0 +1,27 @@
+.header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 60px;
+    background-color: transparent;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: #fff;
+    z-index: 3000;
+}
+.menuIcon{
+    display: none;
+}
+
+@media screen and (max-width: 700px){
+    .header{
+         padding: 20px 15px;
+    }
+    .header button{
+        display: none;
+    }
+    .menuIcon{
+    display: block;
+}
+}

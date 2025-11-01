@@ -1,0 +1,140 @@
+.dashboardHeader{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 36px;
+    background-color: #fff;
+    border-bottom: 1px solid #ccc;
+}
+.mainDashboard{
+    display: flex;
+}
+.sideBar{
+    background-color: #001a4c;
+    padding: 15px;
+    width: 17%;
+    height: 100vh;
+}
+.dashboardLinks a{
+    display: flex;
+    align-items: center;
+    padding: 25px 15px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+}
+.headUser{
+    display: flex;
+    align-items:center;
+}
+.imgBox{
+    display: flex;
+    align-items: center;
+    margin-left: 40px;
+}
+.imgBox p{
+    font-weight: 600;
+    font-size: 13px;
+    
+}
+.imgBox img {
+    display: inline-block;
+    margin-right: 10px;
+}
+.imgBox{
+    cursor: pointer;
+}
+.dashboardLinks svg{
+    margin-right: 6px;
+}
+.dashboardLinks p{
+     transform: translateY(1px);
+}
+.mainBox{
+    background-color: #fbfbfb;
+    width: 83%;
+    padding: 40px 30px;
+}
+.cardBox{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.cardBoxInfo{
+    background-color: #fff;
+    width: 100%;
+    padding: 20px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    margin-right: 20px;
+    border-radius: 5px;
+}
+.cardBoxInfo p{
+    margin: 8px 0;
+}
+.cardBoxInfo h3{
+   margin-top: 20px;
+   font-weight: 600;
+}
+
+.iconBox1 svg{
+     background-color: rgb(251, 239, 234);
+    padding: 10px;
+    border-radius: 10px;
+    color: orangered;
+}
+.iconBox2 svg{
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgb(217, 252, 217);
+    color: green;
+}
+.iconBox3 svg{
+    background-color: #f0f8ff;
+    padding: 10px;
+    border-radius: 10px;
+    color: #113e66;
+}
+.iconBox4 svg{
+    background-color: rgb(245, 245, 223);
+    padding: 10px;
+    border-radius: 10px;
+    color: rgb(156, 15, 15);
+}
+.dashboardMainBox{
+    background-color: #fff;
+    height: 68vh;
+    padding: 30px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    margin-top: 40px;
+    border-radius: 5px;
+}
+.jobsPosted h2{
+    font-weight: 600;
+    font-size: 16px;
+    color: #312f2f;
+}
+.errorBox {
+    text-align: center;
+    margin-top: 80px;
+}
+.errorBox h3{
+    font-weight: 600;
+    font-size: 18px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color: #636060;
+}
+.errorBox p{
+    font-size: 14px;
+    color: #726f6f;
+}
+.jobsPosted{
+    display: flex;
+    align-items: center;
+}
+.jobsPosted svg{
+     color: #656262;
+     font-size: 25px;
+     margin-right: 5px;
+}

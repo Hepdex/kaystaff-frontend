@@ -1,0 +1,168 @@
+.aboutContainer{
+  padding: 50px 80px 60px;
+  overflow: hidden;
+  
+}
+.aboutContainer h1{
+  width: 85%;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 50px;
+  color: rgb(37, 36, 36);
+}
+.aboutContainer span{
+    color: #001a4c;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+.aboutBox {
+  display: flex;
+  padding: 50px 0;
+}
+.aboutImgBox{
+  background-color: #001a4c;
+  padding: 50px;
+  width: 50%;
+}
+.aboutImgBox img {
+  width: 100%;
+}
+.aboutText{
+  width: 50%;
+  padding: 0 40px;
+}
+.aboutText h2 {
+  font-size: 36px;
+  line-height: 46px;
+}
+.aboutText p{
+  margin: 20px 0;
+  color: #353333;
+  font-weight: 300;
+  line-height: 30px;
+}
+.aboutCountNumber {
+  color: #fc0242 !important;
+  font-size: 50px;
+}
+.aboutCount span{
+   display: block;
+}
+.iconBox{
+  background-color: #e9f0fc;
+  border-radius: 10px;
+  text-align: center;
+  padding: 20px;
+}
+.iconBox svg{
+  color: #001a4c;
+}
+.aboutCount{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.iconContent{
+  width: 50%;
+  margin-right: 40px;
+}
+.countText{
+  margin-top: 15px;
+  text-align: center;
+}
+.countText span{
+  font-family: inherit;
+  font-style: normal;
+  font-size: 40px;
+  font-weight: 600;
+}
+.countValue{
+  text-align: center;
+}
+.hireBtn{
+  display: flex;
+  align-items: center;
+  margin: 30px 0;
+}
+.hireBtn span {
+  font-family: inherit;
+  font-size: 20px;
+  font-style: normal;
+}
+.hireBtn button{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40%;
+  padding: 20px 30px;
+  font-family: inherit;
+  font-size: 18px;
+  background-color: #001a4c;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+.hireBtn button:hover{
+  background-color: #07265f;
+}
+@media screen and (max-width: 700px){
+
+    .aboutBox{
+      display: block;
+    }
+   .aboutContainer{
+    padding: 50px 20px;
+   }
+   .aboutImgBox, .aboutText{
+    width: 100%;
+   }
+   .aboutText h2 {
+      font-size: 30px;
+   }
+   .hireBtn button{
+    width: 80%;
+   }
+   .aboutText{
+    padding: 10px 0;
+   }
+   .aboutImgBox{
+    padding: 10px 20px;
+   }
+   .aboutContainer h1{
+    width: 100%;
+    font-size: 20px;
+    line-height: 30px;
+   }
+   .logoBox img{
+    width: 115px;
+   }
+   .hireBtn button{
+      font-size: 13px;
+      padding: 8px 10px;
+      width: 50%;
+   }
+   .hireBtn svg{
+    font-size: 40px;
+   }
+   .aboutText p{
+    font-size: 13px;
+    line-height: 23px;
+    margin-top: 10px;
+   }
+   .aboutText h2{
+    font-size: 20px;
+    line-height: 30px;
+   }
+   .iconBox svg{
+    font-size: 30px;
+   }
+   .countText span{
+    font-size: 20px;
+   }
+   .countValue{
+    font-size: 11px;
+   }
+   
+}
+
+

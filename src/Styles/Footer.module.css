@@ -1,0 +1,45 @@
+.footer{
+    background-color: #081e46;
+    padding: 70px 60px;
+}
+.logoFoot{
+    display: inline-block;
+    padding: 10px;
+    border-radius: 10px;
+}
+.footer{
+    display: flex;
+    justify-content: space-between;
+}
+.linkBox a{
+    display: block;
+    color: #ccc;
+    margin: 20px 0;
+    text-decoration: none;
+    font-weight: 600;
+}
+.iconBox svg{
+    fill: #c8def1;
+    font-size: 30px;
+    margin-left: 15px;
+}
+
+@media screen and (max-width: 700px){
+    .footer{
+        display: block;
+        padding: 10px;
+    }
+    .logoFoot img {
+        width: 130px;
+    }
+    .linkBox{
+        padding: 10px 15px;
+    }
+    .linkBox a{
+        font-weight: 500;
+        font-size: 14px;
+    }
+    .iconBox svg{
+        font-size: 25px;
+    }
+}

@@ -1,0 +1,31 @@
+.dropBox{
+    position: fixed;
+    right: 20px;
+    background-color: #fff;
+    z-index: 2000;
+    padding: 0 10px;
+    box-shadow: rgba(149, 157, 165, 0.2) 0px 8px 24px;
+    width: 15%;
+}
+.dropCard{
+    display: flex;
+    align-items: center;
+     background-color: #fff;
+     margin: 15px 0;
+     padding-top: 10px;
+     padding-bottom: 10px;
+     border-bottom: 1px solid #eee;
+     border-radius: 3px;
+     cursor: pointer;
+}
+.dropCard:hover{
+    background-color: #eeeeee6c;
+}
+.dropCard svg{
+    font-size: 17px;
+    transform: translateY(3px);
+    margin-right: 5px;
+}
+.dropCard p{
+    font-size: 14px;
+}

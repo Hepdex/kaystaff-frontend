@@ -1,0 +1,28 @@
+.wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.circle {
+  width: 40px;
+  height: 40px;
+  background-color: #001a4c; /* blue */
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.email {
+  color: #333;
+  font-size: 0.95rem;
+  font-family: "Epilogue" sans-serif;
+  margin-right: 20px;
+}

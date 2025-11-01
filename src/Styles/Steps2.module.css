@@ -1,0 +1,88 @@
+.stepsMainBox11{
+    padding: 70px 60px;
+    background-image: url("../assets/pattern2.svg");
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+.stepsHead{
+    text-align: center;
+}
+.stepsHead h2{
+    font-size: 33px;
+}
+.stepsHead p{
+    padding: 10px;
+    width: 70%;
+    margin: 0px auto;
+    font-size: 18px;
+    line-height: 26px;
+    margin-bottom: 30px;
+}
+.stepMain3{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.stepLevel{
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    margin: 15px 0;
+    padding: 15px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    border-radius: 5px;
+}
+.stepBox{
+    display: inline-block;
+    background-color: #001a4c;
+    padding: 15px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #eee;
+    border-radius: 100px;
+}
+.stepBox1{
+    width: 50%;
+    margin-right: 40px;
+}
+.stepBoxImg{
+    width: 50%;
+}
+.stepBoxImg img {
+    width: 100%;
+    border-radius: 5px;
+}
+.stepHead22{
+    font-size: 16px;
+    font-weight: 600;
+}
+.icon1{
+    margin-right: 30px;
+}
+.pBoxText{
+    display: block;
+    margin: 10px 0;
+    font-size: 15px;
+}
+
+@media screen and (max-width: 600px){
+    .stepMain3{
+        flex-direction: column-reverse;
+    }
+    .stepsMainBox11{
+        background-image: unset;
+         padding: 60px 15px;
+    }
+    .stepsHead h2{
+        font-size: 25px;
+    }
+    .stepBox1, .stepBoxImg{
+        width: 100%;
+    }
+    .stepBox1{
+        margin-right: 0;
+    }
+    .icon1{
+    margin-right: 30px;
+}
+}

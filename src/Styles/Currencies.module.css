@@ -1,0 +1,86 @@
+.wrapper {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+  color: #222;
+}
+
+.form {
+  display: flex;
+  justify-content: center;
+  
+}
+
+.input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+   border-color: #6a38f2;
+}
+
+.list {
+  max-height: 400px;
+  overflow-y: auto;
+  border-top: 1px solid #eee;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid #eee;
+  transition: background 0.15s;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: #f9f9f9;
+}
+
+.currencyInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.symbol {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #007bff;
+  width: 24px;
+  text-align: center;
+}
+
+.name {
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.code {
+  font-size: 0.9rem;
+  color: #777;
+  font-weight: 500;
+}
+
+.loading,
+.error,
+.noResults {
+  text-align: center;
+  color: #666;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}

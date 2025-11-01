@@ -1,0 +1,65 @@
+.nav a{
+    display: inline-block;
+    color: #000;
+    font-weight: 600;
+    padding: 10px 0;
+    color: #333;
+    text-decoration: none;
+    margin-right: 50px;
+}
+.nav{
+    position: relative;
+}
+.menuIcon{
+    display: inline-block;
+    background-color: #001a4c;
+    padding: 5px 10px;
+    font-size: 20px;
+    color: #fff;
+    border-radius: 5px;
+}
+.dropDownNav{
+    background-color: #fff;
+    padding: 30px 10px;
+    position: absolute;
+    top: 50px;
+    right: 30px;
+    
+}
+.dropNav{
+    display: flex !important;
+    align-items: center;
+    margin: 15px 0;
+    cursor: pointer;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 20px;
+
+}
+.dropNav:nth-last-child{
+    border-bottom: none;
+}
+.dropNav p{
+    font-size: 15px;
+    font-weight: 600;
+}
+.icon1{
+    background-color: #f0f8ff;
+    padding: 10px;
+    border-radius: 5px;
+    color: #113e66;
+    margin-right: 10px;
+}
+.icon2{
+    background-color: rgb(251, 239, 234);
+    padding: 10px;
+    border-radius: 5px;
+    color: orangered;
+    margin-right: 10px;
+}
+
+
+@media screen and (max-width: 700px){
+    .navBox{
+        display: none;
+    }
+}

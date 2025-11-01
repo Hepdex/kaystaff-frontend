@@ -1,0 +1,227 @@
+.mainContactBox{
+    background: #f0f8ff;
+    padding: 0 60px;
+    display: flex;
+    justify-content: center;
+    padding-top: 150px;
+    padding-bottom: 200px;
+    background-image: linear-gradient(to right, #001b4cd7, #001b4cdc), url('../assets/work2.jpg');
+    background-size: cover;
+    background-position: center;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    width: 100%;
+    height: 100vh;
+}
+
+.cardBox1{
+    padding: 40px 30px;
+    box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    background-color: #fff;
+}
+.cardBox2{
+     text-align: center;
+}
+.cardBox1 h3, .cardBox2 h3 {
+    margin: 15px 0;
+    font-weight: 600;
+    color: #001a4c;
+}
+.cardBox1 p, .cardBox2 p{
+    font-size: 14px;
+    margin: 15px 0;
+}
+.infoBox {
+    width: 40%;
+    margin-top: 90px;
+}
+.cardBox1 svg, .cardBox2 svg{
+    color: #001a4c;
+    border: 1px dashed #001a4c;
+    padding: 6px 10px;
+    border-radius: 100px;
+}
+.cardBox2{
+     display: flex;
+     align-items: center;
+     margin-top: 30px;
+}
+.subCardBox{
+    background-color: #fff;
+    width: 50%;
+    margin-right: 20px;
+    padding: 40px 30px;
+     box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+}
+.subCardBox:last-child{
+    margin-right: 0;
+}
+.inpBox{
+    display: flex;
+    align-items: center;
+}
+.formBox{
+    width: 35%;
+    background-color: #fff;
+    margin-left: 30px;
+    padding: 40px 30px;
+    border-radius: 10px;
+    height:max-content;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+}
+.mainInput1 {
+    width: 50%;
+    margin-bottom: 20px;
+    margin-right: 10px;
+}
+.mainInput1:last-child{
+    margin-right: 0;
+}
+.inpBox2 {
+    margin-bottom: 20px;
+}
+.mainInput label, .mainInput1 label, .mainInput22 label{
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+.mainInput input, .mainInput1 input{
+    display: block;
+    width: 100%;
+    border: 1px solid #ccc;
+    padding: 15px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    border-radius: 10px;
+}
+.mainInput input:focus, .mainInput1 input:focus{
+    outline: none;
+}
+.mainInput textarea{
+    width: 100%;
+    height: 100px;
+    font-family: inherit;
+    padding: 10px;
+    font-size: 15px;
+}
+.mainInput textarea:focus{
+    outline: none;
+}
+.btnBox{
+    text-align: center;
+}
+.btnBox button{
+    padding: 18px 40px;
+    background-color: #001a4c;
+    border: none;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    border-radius: 100px;
+}
+.btnBox button:hover{
+     background-color: #0a3481;
+}
+.infoBox h2 {
+    font-size: 60px;
+    color: #fff;
+    line-height: 75px;
+    font-weight: 500;
+}
+.infoBox p{
+  font-size: 16px;
+  color: #edebeb;
+  font-weight: 300;
+  line-height: 24px;
+  margin: 20px 0;
+}
+.formBox p{
+    margin-bottom: 20px;
+}
+.mainInput1 span, .mainInput span{
+    color: rgb(186, 53, 53);
+    font-weight: 400;
+    font-size: 13px;
+    font-style: italic;
+}
+.radioBox{
+    display: flex;
+    align-items: center;
+}
+.radioItems{
+    display: flex;
+    align-items: center;
+    margin-right: 50px;
+    margin-top: 10px;
+}
+.radioItems label{
+    font-weight: 400;
+    font-size: 14px;
+    margin-left: 5px;
+    cursor: pointer;
+}
+.radioItems input{
+    width: 15px;
+    height: 15px;
+    transform: translateY(-2px);
+}
+
+
+
+@media screen and (max-width: 700px){
+    .mainContactBox{
+        display: block;
+        padding: 0 20px;
+          padding-top: 10px;
+        padding-bottom: 80px;
+    }
+    .infoBox{
+        width: 100%;
+    }
+    .cardBox2{
+        display: block;
+    }
+    .formBox{
+        width: 100%;
+        margin-left: 0;
+        margin-top: 20px;
+        padding: 40px 20px;
+    }
+    .subCardBox {
+        width: 100%;
+        margin-top: 20px;
+    }
+   .infoBox h2{
+        font-size: 30px;
+         line-height: 40px;
+    }
+    .infoBox p{
+        font-size: 14px;
+    }
+    .mainContactBox{
+        height: auto;
+    }
+    .mainInput input{
+        display: block;
+    }
+    .inpBox{
+        display: block;
+    }
+    .mainInput1{
+        width: 100%;
+    }
+    .inpBox input {
+        width: 100%;
+    }
+    .mainInput1 label, .mainInput22 label, .mainInput label{
+        font-size: 13px;
+    }
+    .radioItems {
+        margin-right: 20px;
+    }
+    .infoBox p{
+        font-weight: 400;
+    }
+    
+}

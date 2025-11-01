@@ -1,0 +1,150 @@
+.careerHeader{
+    padding: 0 70px;
+    padding-top: 150px;
+    padding-bottom: 200px;
+    background-image: linear-gradient(to top, #001b4cf1, #001b4ce7), url('../assets/office2.jpg');
+    background-size: cover;
+    background-position: top;
+    width: 100%;
+    height: 80vh;
+}
+.careerHeader{
+    text-align: center;
+}
+.careerHeader h2{
+    font-size: 60px;
+    color: #fff;
+    font-weight: 600;
+    line-height: 70px;
+    margin-top: 60px;
+}
+.careerHeader a{
+    display: inline-block;
+    margin: 20px 0;
+    padding: 20px 60px;
+    font-size: 15px;
+    font-weight: 600;
+    border: none;
+    border-radius: 5px;
+    font-family: inherit;
+    cursor: pointer;
+    background-color: #fff;
+    color: #001b4ce7;
+    text-decoration: none;
+}
+.ourStoryBox{
+    padding: 80px 60px;
+    background-image: url("../assets/pattern2.svg");
+    background-repeat: no-repeat;
+}
+.headStoryBox h2 {
+    font-size: 35px;
+    font-weight: 700;
+    text-align: center;
+}
+.headStoryBox p{
+    font-weight: 500;
+    margin: 10px 0;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 400;
+    font-size: 18px;
+}
+.mainStoryBox {
+    margin: 50px 0;
+    display: flex;
+}
+.mainStoryInfo{
+    margin-left: 20px;
+    width: 50%;
+}
+.mainStoryInfo h3 {
+    font-size: 25px;
+    font-weight: 600;
+}
+.checkText{
+    margin: 10px 0;
+    line-height: 25px;
+    font-size: 15px;
+}
+.mainStoryImg{
+    width: 50%;
+}
+.mainStoryImg img{
+    width: 100%;
+}
+.checkBox{
+    display: flex;
+    margin: 15px 0;
+}
+.checkBox p{
+    font-weight: 400;
+    margin-left: 10px;
+    font-size: 14px;
+    line-height: 18px;
+}
+.checkBox p span{
+    font-weight: 600;
+}
+.jobPositions{
+     background-color: #f0f8ff;
+     padding: 80px 60px;
+}
+.jobPositions h2{
+    text-align: center;
+}
+.jobOpenError{
+    text-align: center;
+    background-color: #fff;
+    width: 20%;
+    margin: 30px auto;
+    padding: 40px 20px;
+    border-radius: px;
+}
+.jobOpenError p{
+    color: rgb(61, 59, 59);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+.checkBox svg{
+    color: #0b3585e7;
+}
+
+@media screen and (max-width: 600px){
+    .careerHeader{
+        padding: 0 20px;
+        padding-top: 160px;
+        height: 80vh;
+    }
+    .careerHeader h2{
+        font-size: 35px;
+        line-height: 46px;
+    }
+    .ourStoryBox{
+        padding: 60px 15px;
+        background-image: unset;
+    }
+    .mainStoryBox{
+        display: block; 
+    }
+    .mainStoryImg, .mainStoryInfo{
+        width: 100%;
+    }
+    .mainStoryInfo{
+        margin-left: 0px;
+    }
+    .checkText{
+        margin: 5px 0;
+    }
+    .mainStoryInfo h3{
+        margin-top: 20px;
+    }
+    .jobOpenError{
+        width: 90%;
+        
+    }
+    .jobPositions {
+         padding: 80px 15px;
+    }
+}
+

@@ -1,0 +1,145 @@
+import styles from "../Styles/DashboardJobDetails.module.css";
+import { FaUserCircle, FaCheckCircle } from "react-icons/fa";
+import { CiHome } from "react-icons/ci";
+import { HiOutlineBriefcase } from "react-icons/hi2";
+import { IoLocationOutline } from "react-icons/io5";
+import { MdEdit, MdClose, MdMoreVert } from "react-icons/md";
+import { IoMdSearch } from "react-icons/io";
+import { useState, useEffect } from "react";
+import CandidateDropdown from "./CandidateDropDown";
+import { useParams } from "react-router-dom";
+import api from "../Hooks/Api";
+import { convertCurrency } from "../utilities/ConvertCurrency";
+import useGetApplicants from "../Hooks/useGetApplicants";
+import JobDate from "./DateHandler";
+
+const RegisterAdmin = () => {
+  const {id} = useParams();
+  const [openMenu, setOpenMenu] = useState(null);
+  const [jobDetails, setJobDetails] = useState();
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState();
+
+  const {applicants} = useGetApplicants();
+
+    useEffect(() => {
+        const getJobDetails = async () => {
+            try {
+              const token = localStorage.getItem("token");
+              const response = await api.get(`/admin/jobs/${id}`, {
+                 headers: {
+                  Authorization: `Bearer ${token}`,
+                },
+              });
+              setJobDetails(response.data);
+              setLoading(false);
+
+            } catch (err) {
+              setError(err.response?.data?.message || "Failed to load candidates");
+            } finally {
+              setLoading(false);
+            }
+        };
+        getJobDetails();
+
+        window.scrollTo(0,0);
+    }, [])
+
+
+
+  const handleMenuToggle = (id) => {
+    setOpenMenu(openMenu === id ? null : id);
+  };
+
+  const closeDropdown = () => {
+    setOpenMenu(null);
+  }
+
+
+  if(loading){
+    return <p>Loading...</p>
+  }
+
+
+  return (
+    <div className={styles.container}>
+      {/* --- Job Header --- */}
+      <div className={styles.header}>
+        <div>
+
+          <h2 className={styles.jobTitle}>Register Admin</h2>
+
+        
+        </div>
+
+        <div className={styles.salarySection}>
+          <button className={styles.editButton}>
+            <MdEdit size={18} /> Add Admin
+          </button>
+    
+        </div>
+      </div>
+
+      {/* --- Candidates Section --- */}
+      <div className={styles.candidatesSection}>
+       
+
+        <table className={styles.table}>
+          <thead>
+            <tr>
+              <th></th>
+              <th>CANDIDATES</th>
+              <th>PHONE</th>
+              <th>EMAIL</th>
+              <th>LOCATION</th>
+              <th>APPLIED ON</th>
+              <th></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {applicants.map((c) =>{
+              if(c.jobID === id){
+                return  <tr key={c.id}>
+                <td></td>
+                <td className={styles.userCell}>
+                  <FaUserCircle size={30} className={styles.avatar} />
+                  {`${c.Candidate.firstName} ${c.Candidate.lastName}`}
+                </td>
+                <td>{c.Candidate.phoneNumber}</td>
+                <td>{c.Candidate.email}</td>
+                <td>{c.Candidate.location}</td>
+                <td>{<JobDate isoDate={c.Candidate.createdAt} />}</td>
+
+                {/* More menu */}
+                <td className={styles.moreCell}>
+                  <div
+                    className={styles.moreButton}
+                    onClick={() => handleMenuToggle(c.id)}
+                  >
+                    <MdMoreVert className={styles.moreBtn} size={20} />
+                  </div>
+
+                  {openMenu === c.id && (
+                   <CandidateDropdown setShowDropdown={closeDropdown} />
+                  )}
+                </td>
+              </tr>
+              }
+            })}
+          </tbody>
+        </table>
+
+        <div className={styles.footer}>
+          <span>Showing 1 - {applicants.length} of {applicants.length} records</span>
+          <div className={styles.pagination}>
+            <button>{"< Prev"}</button>
+            <button>{"Next >"}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RegisterAdmin;

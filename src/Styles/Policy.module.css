@@ -1,0 +1,62 @@
+.policyBox{
+    padding: 0 60px;
+    padding-top: 160px;
+    padding-bottom: 100px;
+    margin: 0 auto;
+    background: #f0f8ff;
+}
+.policyHeader, .policyContent1, .policyContent2{
+    width: 65%;
+    margin: 15px auto;
+    background-color: #fff;
+    padding: 20px;
+    line-height: 20px;
+}
+.policyHeader h1{
+     font-size: 30px;
+     font-weight: 600;
+     margin: 20px 0;
+}
+.pBottom{
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+.policyHeader p{
+    margin: 10px 0;
+}
+.policyContent1 p{
+    font-size: 15px;
+}
+.policyContent2 h3 {
+    font-weight: 600;
+    font-size: 16px;
+}
+.policyContent2 p {
+     margin-bottom: 15px;
+     font-size: 15px;
+}
+.policyContent2 li {
+    margin: 15px;
+    font-size: 15px;
+}
+.policyContent2 a{
+    color: #001a4c;
+}
+
+
+@media screen and (max-width: 700px){
+    .policyBox{
+       padding: 0 15px;
+       padding-top: 90px;
+    }
+    .policyHeader, .policyContent1, .policyContent2{
+        width: 100%;
+        padding: 20px 15px;
+    }
+    .policyHeader h1{
+        font-size: 18px;
+    }
+    .policyContent2 li{
+        margin: 15px 0;
+    }
+}

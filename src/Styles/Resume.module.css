@@ -1,0 +1,130 @@
+.resumeInfoBox{
+    padding: 20px;
+    padding-top: 160px;
+    background: #f0f8ff;
+}
+.head h1 {
+    font-size: 35px;
+    font-weight: 600;
+    text-align: center;
+}
+.head p{
+    font-weight: 500;
+    margin: 15px 0;
+    font-size: 20px;
+    text-align: center;
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 23px;
+}
+.subText{
+    text-align: center;
+    margin: 50px 0;
+}
+.subText h3{
+    font-size: 17px;
+}
+.formBox{
+    width: 50%;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 40px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    border-radius: 5px;
+    margin-bottom: 130px;
+}
+.uploadBox{
+    border: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    cursor: pointer;
+}
+.uploadBox p{
+    font-weight: 600;
+    margin-left: 10px;
+}
+.upBox{
+    display: flex;
+    align-items: center;
+}
+.uploadBox svg{
+    background-color: rgb(251, 239, 234);
+    padding: 10px;
+    border-radius: 5px;
+    color: orangered;
+}
+.formInp{
+    margin: 20px 0;
+}
+.formInp label{
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+.formInp input{
+    display: block;
+    width: 100%;
+    padding: 16px 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.formInp select{
+    display: block;
+    width: 100%;
+    padding: 16px 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+}
+.btnBox{
+    text-align: center;
+}
+.btnBox button{
+    padding: 20px 40px;
+    background-color: #001a4c;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btnBox button:disabled{
+     background-color: #3f62a2;
+}
+
+
+@media screen and (max-width: 600px){
+    .formBox{
+        width: 100%;
+        padding: 40px 15px;
+    }
+    .resumeInfoBox{
+        padding-top: 100px;
+    }
+    .head h1{
+       font-size: 25px; 
+    }
+    .head p{
+        font-size: 13px;
+        line-height: 18px;
+    }
+    .uploadBox p{
+        font-size: 14px;
+    }
+    .subText{
+        margin: 30px 0;
+    }
+    .subText h3{
+        font-size: 15px;
+    }
+    .formInp label{
+        font-size: 14px;
+    }
+
+}

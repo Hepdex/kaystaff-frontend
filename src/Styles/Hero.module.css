@@ -1,0 +1,153 @@
+.hero{
+    display: flex;
+    width: 100%;
+    height: 100vh;
+    background-image: url("../assets/pattern2.svg"), linear-gradient(180deg, #fff 0, #fff), linear-gradient(0deg, #e1eefb 0, #b1d3f5);
+    background-position: 0 50%, 0 100%, 0 0;
+    background-size: contain, 100% 22%, 100% 100%;
+    background-color: #b2d4f5;
+    background-repeat: no-repeat;
+    padding: 130px 90px 60px;
+}
+.imgBoxBanner{
+    width: 50%;
+    padding: 20px 0;
+}
+.imgBoxBanner img {
+    width: 80%;
+}
+.mainTextBox{
+    width: 50%;
+}
+.mainTextBox h1 {
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 60px;
+    color: #2a2b2c;
+    margin-top: 40px;
+
+}
+.mainTextBox p{
+    color: #1d134b;
+    font-weight: 400;
+    margin: 30px 0;
+    line-height: 30px;
+    font-size: 20px;
+    
+}
+.mainTextBox h1 span{
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+}
+.featureBox{
+    display: flex;
+    width: 100%;
+    background: #001a4c;
+    padding: 20px 40px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    cursor: pointer;
+    border: none;
+}
+.featureCard {
+    cursor: pointer;
+    margin: 10px 0;
+    margin-right: 15px;
+}
+
+.featureBox h2, .featureBox2 h2{
+     line-height: 36px;
+     color: #fff;
+     font-size: 18px;
+}
+.featureBox p, .featureBox2 p{
+    margin-top: 140px;
+    color: #fff;
+    line-height: 20px;
+}
+.featureBox2{
+    display: flex;
+    align-items: center;
+    background-color: #255d96;
+    padding: 20px 40px;
+    border-radius: 3px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    cursor: pointer;
+    border: none;
+}
+.featureMain{
+    display: flex;
+    align-items: center;
+}
+.featureBox svg{
+   margin-left: 10px;
+   transform: translateY(8px);
+}
+.featureBox2 svg{
+   margin-left: 10px;
+   transform: translateY(1px);
+}
+@media screen and (max-width: 700px){
+    .hero{
+        display: block;
+        height: auto;
+        padding: 0 20px;
+        padding-top: 120px;
+        background-size: contain, 100% 0%, 100% 100%;
+        height: 80vh;
+    }
+    .imgBoxBanner{
+        width: 60%;
+        display: none;
+    }
+    .mainTextBox{
+        width: 100%;
+    }
+    .featureBox{
+        display: block;
+    }
+    .mainTextBox h1{
+        margin-top: 0;
+        font-size: 40px;
+        line-height: 49px;
+        font-weight: 600;
+    }
+    .mainTextBox p{
+        font-size: 14px;
+        line-height: 19px;
+    }
+    .featureMain{
+        position: unset;
+    }
+    .mainTextBox p{
+        margin: 10px 0;
+    }
+    .featureBox h2, .featureBox2 h2{
+        font-size: 13px;
+    }
+    .featureBox{
+        padding: 12px 15px;
+        width: 150px;
+        text-align: center;
+        border-radius: 5px;
+    }
+    .featureBox2{
+        width: 150px;
+        padding: 12px 15px;
+        justify-content: center;
+        border-radius: 5px;
+    }
+    .imgBoxBanner img {
+        width: 100%;
+        border-radius: 10px;
+    }
+    .featureBox svg{
+        display: none;
+    }
+    
+}
+
+
+
+
+
+

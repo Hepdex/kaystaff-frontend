@@ -1,0 +1,71 @@
+.expertiseBox{
+    padding: 80px 60px;
+    background: #f0f8ff;
+}
+.expertiseHead{
+    text-align: center;
+}
+.expertiseHead h2{
+    font-size: 30px;
+}
+.expertiseHead p{
+    padding: 10px;
+    width: 70%;
+    margin: 10px auto;
+    font-size: 18px;
+    line-height: 26px;
+}
+.expertiseCard{
+    padding: 15px 30px;
+    background-color: #fff;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    border-radius: 10px;
+}
+.expertiseContent{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 20px;
+    padding: 20px;
+}
+.expertiseCard p{
+    font-weight: 600;
+    margin: 10px 0;
+}
+.expertiseCard svg{
+    background-color: #001a4c;
+    padding: 12px 10px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+@media screen and (max-width: 700px){
+    .expertiseContent{
+        display: block;
+    }
+    .expertiseBox{
+        padding: 40px 10px;
+    }
+    .expertiseHead h2{
+        font-size: 20px;
+    }
+    .expertiseHead p{
+        width: 100%;
+        font-size: 14px;
+        line-height: 20px;
+    }
+    .expertiseContent{
+        padding: 20px 10px;
+    }
+    .expertiseCard{
+        margin-top: 15px;
+    }
+    .expertiseCard svg{
+        font-size: 45px;
+    }
+    .expertiseCard h2{
+        font-size: 20px;
+    }
+    .expertiseCard p{
+        font-size: 16px;
+    }
+}

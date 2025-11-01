@@ -1,0 +1,229 @@
+.hireBox{
+    padding: 0 60px;
+    padding-top: 10px;
+    padding-bottom: 80px;
+    background-color: #f0f8ff;
+}
+.hireStep{
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    grid-gap: 20px;
+}
+.hireMain{
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+.numBox span{
+     background-color: #001a4c;
+     padding: 10px 12px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #eee;
+    border-radius: 5px;
+    border-left: 4px solid #f1688b;
+}
+.numBox{
+    margin: 15px 0;
+}
+.hireStep{
+    padding: 20px;
+}
+.step h3 {
+    color: #001a4c;
+    margin-top: 30px;
+    font-weight: 600;
+}
+.step p{
+    color: #001a4c;
+    margin: 15px 0;
+}
+.hireBox svg{
+    padding: 10px;
+    border-radius: 5px;
+    color: #f1688b;
+}
+.processStep{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 30px;
+}
+.processStep h1 {
+    font-size: 22px;
+    font-weight: 600;
+}
+.headBox h2 {
+    font-size: 30px;
+    font-weight: 600;
+    text-align: center;
+}
+.headBox p{
+     font-weight: 500;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: 400;
+    font-size: 15px;
+    margin-bottom: 50px;
+}
+.formBox{
+    padding-top: 40px;
+    padding-bottom: 100px;
+    width: 90%;
+    margin: 30px auto;
+}
+.InpFormBox{
+    display: flex;
+    align-items: center;
+}
+.inputForm label, .textInp label, .inputForm2 label{
+    display: block;
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+.inputForm, .inputForm2{
+    width: 50%;
+    margin: 10px 0;
+    margin-right: 10px;
+}
+.inputForm2{
+    width: 100%;
+}
+.inputForm:last-child, .inputForm2:last-child{
+    margin-right: 0px;
+}
+.inputForm input, .inputForm2 input{
+    width: 100%;
+    padding: 18px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+.inputForm input:focus, .inputForm select:focus, .inputForm2 input:focus, .textInp textarea:focus{
+    border: 1px solid #001a4c;
+    outline: none;
+}
+.inpApp1{
+    margin: 20px 0;
+}
+.inpApp1 label{
+    display: block;
+    font-weight: 600;
+}
+.inputForm select{
+    width: 100%;
+    padding: 18px 10px;
+    font-family: inherit;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    font-family: inherit;
+}
+.inputMain h3 {
+    font-weight: 600;
+    font-size: 16px;
+    color: #001a4c;
+}
+.boxInp{
+    margin: 20px 0;
+}
+.partnerBtn button{
+    width: 40%;
+    padding: 20px 30px;
+    background-color:#001a4c ;
+    color: #fff;
+    border-radius: 5px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease-in-out;
+    font-size: 16px;
+}
+.partnerBtn button:hover{
+     background-color:#0d2d68;
+}
+.partForm {
+    display: flex;
+}
+.partForm img {
+    margin-right: 50px;
+    border-radius: 10px;
+}
+.textInp{
+    margin: 10px 0;
+}
+.textInp textarea{
+    width: 100%;
+    height: 15vh;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: inherit;
+    padding: 10px;
+    font-size: 15px;
+    line-height: 22px;
+}
+
+
+@media screen and (max-width: 700px){
+    .hireStep{
+        display: block;
+        padding: 20px 10px;
+    }
+    .hireBox{
+        padding: 10px;
+    }
+    .inputForm input{
+        padding: 14px 10px;
+    }
+    .processStep{
+        padding: 0 20px;
+        justify-content: center;
+    }
+    .hireMain{
+        padding: 20px;
+       margin-bottom: 20px;
+    }
+    .processStep h1 {
+        font-size: 18px;
+    }
+    .formBox{
+        width: 100%;
+        margin: 0;
+        padding: 0 20px;
+        padding-top: 30px;
+        padding-top: 80px;
+    }
+    .InpFormBox{
+        display: block;
+    }
+    .inputForm{
+        width: 100%;
+    }
+    .partForm{
+        display: block;
+    }
+    .partForm img{
+        width: 100%;
+        margin-right: 0;
+    }
+    .partnerBtn{
+        margin-bottom: 100px;
+    }
+    .partnerBtn button{
+        width: 100%;
+        font-size: 14px;
+        border: none;
+    }
+    .headBox h2{
+        font-size: 25px;
+    }
+    .numBox span{
+        font-size: 13px;
+    }
+   
+
+}
