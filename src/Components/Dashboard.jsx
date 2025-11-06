@@ -13,17 +13,22 @@ import { AiOutlineMessage } from "react-icons/ai";
 import EmailAvatar from "./EmailAvatar";
 import { Outlet} from "react-router-dom";
 import { HiOutlineUser } from "react-icons/hi2";
+import useAdminInfo from "../Hooks/useAdminInfo";
+
 
 export default function Dashboard(props){
-    
+
+    const {admin} = useAdminInfo();
+
+   
     return <div className={styles.dashboardBox}>
 
         <div className={styles.dashboardHeader}>
             <Logo width={130} />
 
             <div className={styles.headUser}>
-                <EmailAvatar email="tech@hepdex.com" />
-            
+                <EmailAvatar email={admin.email} />
+                
                 <FaRegBell fontSize={30} fill="#ccc"/>
             </div>
         </div>

@@ -44,8 +44,7 @@ const {id} = useParams();
               });
               setJobDetails(response.data);
               setLoading(false);
-              console.log(response.data)
-             
+          
               setJobTitle(response.data.jobTitle);
               setJobType(response.data.jobType);
               setDepartment(response.data.department);
