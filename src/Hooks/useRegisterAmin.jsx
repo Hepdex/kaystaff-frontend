@@ -37,5 +37,5 @@ export default function useRegisterAdmin() {
     }
   };
 
-  return {addAdmin, loading2, error, success};
+  return {addAdmin, loading2, setLoading2, error, success};
 }

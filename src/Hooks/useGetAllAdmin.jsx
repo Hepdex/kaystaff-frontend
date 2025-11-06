@@ -34,5 +34,5 @@ const fetchAdmins = useCallback(async () => {
     };
   
 
-  return { adminRoles, refreshAdmins, loading, error };
+  return { adminRoles, refreshAdmins, loading, setLoading, error };
 }

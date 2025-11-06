@@ -1,20 +1,30 @@
 import styles from "../Styles/DashboardJobDetails.module.css";
 import { FaUserCircle } from "react-icons/fa";
 import { MdMoreVert } from "react-icons/md";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AdminDeleteDropdown from "./AdminDeleteDropdown";
 import JobDate from "./DateHandler";
 import useRegisterAdmin from "../Hooks/useRegisterAmin";
 import useGetAllAdmin from "../Hooks/useGetAllAdmin";
 import Preloader from "../Components/Preloader";
 import { ToastContainer } from "react-toastify";
+import DeleteModal from "../Components/DeleteModal";
+import useDeleteAdmin from "../Hooks/useDeleteAdmin";
 
 
 const RegisterAdmin = () => {
   const [openMenu, setOpenMenu] = useState(null);
-  const {addAdmin, loading2} = useRegisterAdmin();
+  const [isModal, setIsModal] = useState(false);
+  const [adminId, setAdminId] = useState("");
+  const [toggle, setIsToggle] = useState(false);
+  const {addAdmin, loading2, setLoading2} = useRegisterAdmin();
   const {adminRoles, refreshAdmins,  loading} = useGetAllAdmin();
-  console.log(adminRoles)
+  const {adminDelete} = useDeleteAdmin();
+
+  useEffect(() => {
+    refreshAdmins();
+  }, [toggle])
+
 
   const handleMenuToggle = (id) => {
     setOpenMenu(openMenu === id ? null : id);
@@ -32,9 +42,25 @@ const RegisterAdmin = () => {
     const lastName = e.target.elements.lastName.value;
     const password = e.target.elements.password.value;
 
-   await addAdmin(email, firstName, lastName, password)
+    await addAdmin(email, firstName, lastName, password);
+    setIsToggle(!toggle);
   };
 
+
+  const deleteAdmin = (admin) => {
+    setAdminId(admin.id);
+    setIsModal(true);
+  }
+
+  const adminDeleteHandler = async () => {
+    setIsModal(false);
+    setLoading2(true);
+    await adminDelete(adminId);
+    setIsToggle(!toggle);
+    setLoading2(false);
+  }
+
+  
   if(loading){
     return <p>Loading...</p>
   }
@@ -42,12 +68,15 @@ const RegisterAdmin = () => {
 
   return (
     <div className={styles.container}>
-      
-
 
       {/* --- Candidates Section --- */}
       <div className={styles.candidatesSection}>
 
+      <DeleteModal 
+      isOpen={isModal} 
+      onClose={() => setIsModal(false)} 
+      deleteCandidates={adminDeleteHandler}
+      type="delete this admin user"/> 
 
         <form className={styles.mainRegForm} onSubmit={handleAdmin}>
           <h3>Register Admin</h3>
@@ -79,6 +108,8 @@ const RegisterAdmin = () => {
 
            <button className={styles.btnAdd}>Add</button>
           </form>
+
+
        
 
         <table className={styles.table}>
@@ -115,7 +146,7 @@ const RegisterAdmin = () => {
                   </div>
 
                   {openMenu === c.id && (
-                   <AdminDeleteDropdown setShowDropdown={closeDropdown} />
+                   <AdminDeleteDropdown setShowDropdown={closeDropdown} delCandidate={() => deleteAdmin(c)} />
                   )}
                 </td>
               </tr>
