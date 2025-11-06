@@ -1,7 +1,6 @@
 import styles from "../Styles/DropdownModal.module.css";
-import { CiEdit } from "react-icons/ci";
 import { CiBoxList } from "react-icons/ci";
-import { GoTrash } from "react-icons/go";
+
 
 export default function ApplicationDropdown({setShowDropdown}) {
   return (

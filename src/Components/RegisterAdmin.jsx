@@ -2,13 +2,13 @@ import styles from "../Styles/DashboardJobDetails.module.css";
 import { FaUserCircle } from "react-icons/fa";
 import { MdMoreVert } from "react-icons/md";
 import { useState } from "react";
-import CandidateDropdown from "./CandidateDropDown";
-import useGetApplicants from "../Hooks/useGetApplicants";
+import AdminDeleteDropdown from "./AdminDeleteDropdown";
 import JobDate from "./DateHandler";
 import useRegisterAdmin from "../Hooks/useRegisterAmin";
 import useGetAllAdmin from "../Hooks/useGetAllAdmin";
 import Preloader from "../Components/Preloader";
 import { ToastContainer } from "react-toastify";
+
 
 const RegisterAdmin = () => {
   const [openMenu, setOpenMenu] = useState(null);
@@ -115,7 +115,7 @@ const RegisterAdmin = () => {
                   </div>
 
                   {openMenu === c.id && (
-                   <CandidateDropdown setShowDropdown={closeDropdown} />
+                   <AdminDeleteDropdown setShowDropdown={closeDropdown} />
                   )}
                 </td>
               </tr>
