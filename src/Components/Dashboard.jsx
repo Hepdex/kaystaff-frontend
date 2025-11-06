@@ -12,6 +12,7 @@ import { FiSend } from "react-icons/fi";
 import { AiOutlineMessage } from "react-icons/ai";
 import EmailAvatar from "./EmailAvatar";
 import { Outlet} from "react-router-dom";
+import { HiOutlineUser } from "react-icons/hi2";
 
 export default function Dashboard(props){
     
@@ -37,6 +38,13 @@ export default function Dashboard(props){
                         }
                          to="/dashboard" end> <MdOutlineDashboard fontSize={20}/> <p> Dashboard</p>
                          </NavLink>
+
+                           <NavLink 
+                        className={({ isActive }) =>
+                        isActive ? `${styles.active}` : ""
+                        }
+                        to="/dashboard/register-admin" end><HiOutlineUser fontSize={20}/> <p> Register Admin</p>
+                        </NavLink>
 
                         <NavLink 
                         className={({ isActive }) =>

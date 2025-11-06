@@ -1,17 +1,15 @@
 import styles from "../Styles/DashboardJobDetails.module.css";
-import { FaUserCircle, FaCheckCircle } from "react-icons/fa";
-import { CiHome } from "react-icons/ci";
-import { HiOutlineBriefcase } from "react-icons/hi2";
-import { IoLocationOutline } from "react-icons/io5";
-import { MdEdit, MdClose, MdMoreVert } from "react-icons/md";
-import { IoMdSearch } from "react-icons/io";
+import { FaUserCircle } from "react-icons/fa";
+import { MdMoreVert } from "react-icons/md";
 import { useState, useEffect } from "react";
 import CandidateDropdown from "./CandidateDropDown";
 import { useParams } from "react-router-dom";
 import api from "../Hooks/Api";
-import { convertCurrency } from "../utilities/ConvertCurrency";
 import useGetApplicants from "../Hooks/useGetApplicants";
 import JobDate from "./DateHandler";
+import useRegisterAdmin from "../Hooks/useRegisterAmin";
+import Preloader from "../Components/Preloader";
+import { ToastContainer } from "react-toastify";
 
 const RegisterAdmin = () => {
   const {id} = useParams();
@@ -19,6 +17,7 @@ const RegisterAdmin = () => {
   const [jobDetails, setJobDetails] = useState();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState();
+  const {addAdmin, loading2} = useRegisterAdmin();
 
   const {applicants} = useGetApplicants();
 
@@ -56,6 +55,21 @@ const RegisterAdmin = () => {
   }
 
 
+  const handleAdmin = async (e) => {
+    e.preventDefault();
+
+    const email = e.target.elements.email.value;
+    const firstName = e.target.elements.firstName.value;
+    const lastName = e.target.elements.lastName.value;
+    const password = e.target.elements.password.value;
+
+
+   await addAdmin(email, firstName, lastName, password)
+
+
+
+  };
+
   if(loading){
     return <p>Loading...</p>
   }
@@ -63,36 +77,63 @@ const RegisterAdmin = () => {
 
   return (
     <div className={styles.container}>
-      {/* --- Job Header --- */}
+      
       <div className={styles.header}>
         <div>
 
           <h2 className={styles.jobTitle}>Register Admin</h2>
 
-        
+
         </div>
 
         <div className={styles.salarySection}>
-          <button className={styles.editButton}>
-            <MdEdit size={18} /> Add Admin
-          </button>
-    
+         
         </div>
       </div>
 
       {/* --- Candidates Section --- */}
       <div className={styles.candidatesSection}>
+
+
+        <form className={styles.mainRegForm} onSubmit={handleAdmin}>
+          <h3>Add Admin</h3>
+
+          <div className={styles.regForm}>
+              
+                  <div className={styles.regFormInp}>
+                    <label>Email address</label>
+                    <input type="email" placeholder="Enter email address" name="email"  required />
+                </div>
+
+                <div className={styles.regFormInp}>
+                    <label>First name</label>
+                    <input placeholder="Enter first name" name="firstName" required />
+                </div>
+          
+           
+              <div className={styles.regFormInp}>
+                <label>last name</label>
+                 <input placeholder="Enter last name" name="lastName" required />
+             </div>
+
+             <div className={styles.regFormInp}>
+                <label>Password</label>
+                 <input type="password" placeholder="Enter password" name="password" required />
+             </div>
+         
+          </div>
+
+           <button className={styles.btnAdd}>Add</button>
+          </form>
        
 
         <table className={styles.table}>
           <thead>
             <tr>
               <th></th>
-              <th>CANDIDATES</th>
-              <th>PHONE</th>
-              <th>EMAIL</th>
-              <th>LOCATION</th>
-              <th>APPLIED ON</th>
+              <th>EMAIL ADDRESS</th>
+              <th>FIRST NAME</th>
+              <th>LAST NAME</th>
               <th></th>
             </tr>
           </thead>
@@ -110,6 +151,7 @@ const RegisterAdmin = () => {
                 <td>{c.Candidate.email}</td>
                 <td>{c.Candidate.location}</td>
                 <td>{<JobDate isoDate={c.Candidate.createdAt} />}</td>
+                <td><button>Delete</button></td>
 
                 {/* More menu */}
                 <td className={styles.moreCell}>
@@ -130,14 +172,11 @@ const RegisterAdmin = () => {
           </tbody>
         </table>
 
-        <div className={styles.footer}>
-          <span>Showing 1 - {applicants.length} of {applicants.length} records</span>
-          <div className={styles.pagination}>
-            <button>{"< Prev"}</button>
-            <button>{"Next >"}</button>
-          </div>
-        </div>
+            
       </div>
+
+      {loading2 ? <Preloader bgColor="#ffffff86"  /> : null}
+      <ToastContainer />
     </div>
   );
 };

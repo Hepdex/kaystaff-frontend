@@ -1,6 +1,4 @@
 import styles from "../Styles/DashJobs.module.css";
-import { FiSearch, FiFilter, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { useNavigate } from "react-router-dom";
 import useRequirements from "../Hooks/useGetRequirements";
 import RequirementsDropdown from "./RequirementDropdown";
 import { useState } from "react";
@@ -8,7 +6,6 @@ import RequirementsModal from "./RequirementsModal";
 
 export default function DashboardRequirements() {
     
-    const navigate = useNavigate();
     const { requirements, loading} = useRequirements();
     const [show, setShow] = useState(false);
     const [info, setInfo] = useState({});
@@ -50,18 +47,6 @@ export default function DashboardRequirements() {
       
       </div>
 
-      
-      {/* <div className={styles.searchFilter}>
-        <div className={styles.searchBox}>
-          <FiSearch size={18} />
-          <input type="text" placeholder="Search" />
-        </div>
-        <button className={styles.filterBtn}>
-          <FiFilter size={18} /> Filter
-        </button>
-      </div> */}
-
-      {/* Jobs Table */}
       <div className={styles.tableContainer}>
         <div className={styles.tableHeader}>
           <span>FULL NAME</span>
@@ -103,18 +88,7 @@ export default function DashboardRequirements() {
             <div className={styles.more} onClick={() => handleShow(message)}>⋯</div>
           </div>
         ))}
-
-        <div className={styles.tableFooter}>
-          <p>Showing 1 - 2 of 2 records</p>
-          <div className={styles.pagination}>
-            <button className={styles.pageBtn}>
-              <FiChevronLeft /> Prev
-            </button>
-            <button className={styles.pageBtn}>
-              Next <FiChevronRight />
-            </button>
-          </div>
-        </div>
+  
       </div>
     </div>
   );

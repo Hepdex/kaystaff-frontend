@@ -51,15 +51,7 @@ export default function DashboardMessages() {
         </div>
       </div>
 
-      {/* <div className={styles.searchFilter}>
-        <div className={styles.searchBox}>
-          <FiSearch size={18} />
-          <input type="text" placeholder="Search" />
-        </div>
-        <button className={styles.filterBtn}>
-          <FiFilter size={18} /> Filter
-        </button>
-      </div> */}
+  
 
       {/* Jobs Table */}
       <div className={styles.tableContainer}>
@@ -105,17 +97,7 @@ export default function DashboardMessages() {
           </div>
           ))}
 
-          <div className={styles.tableFooter}>
-          <p>Showing 1 - 2 of 2 records</p>
-          <div className={styles.pagination}>
-            <button className={styles.pageBtn}>
-              <FiChevronLeft /> Prev
-            </button>
-            <button className={styles.pageBtn}>
-              Next <FiChevronRight />
-            </button>
-          </div>
-        </div>
+          
       </div>
     </div>
   );

@@ -169,3 +169,35 @@
   cursor: pointer;
 
 }
+.regForm{
+  display: flex;
+}
+.mainRegForm{
+    margin-bottom: 30px;
+}
+.regFormInp{
+  margin-right: 10px;
+}
+.mainRegForm h3 {
+  font-weight: 500;
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+.regFormInp label{
+  display: inline-block;
+  font-weight: 500;
+  margin-bottom: 3px;
+}
+.regFormInp input{
+  color: #5d5a5a;
+}
+.btnAdd{
+    display: inline-block;
+   padding: 10px 40px;
+   background-color: #7c3aed;
+   margin: 10px 0;
+   color: #fff;
+   border: none;
+   border-radius: 4px;
+   cursor: pointer;
+}

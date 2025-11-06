@@ -27,6 +27,8 @@ import JobDetailsPage from "./Pages/JobDetailsPage";
 import JobApplicationPage from "./Pages/JobApplicationPage";
 import DashboardJobDetails from "./Components/DashboardJobDetails";
 import DashboardEditJob from "./Components/DashboardEditJob";
+import RegisterAdmin from "./Components/RegisterAdmin";
+
 
 
 function App() {
@@ -61,6 +63,7 @@ function App() {
           <Route path="applications" element={<DashboardApplications />} />
           <Route path="messages" element={<DashboardMessages />} />
           <Route path="requirements" element={<DashboardRequirements />} />
+          <Route path="register-admin" element={<RegisterAdmin />} />
         </Route>
       </Routes>
     </BrowserRouter>
