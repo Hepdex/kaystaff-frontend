@@ -149,14 +149,6 @@ const JobDetails = () => {
             })}
           </tbody>
         </table>
-
-        <div className={styles.footer}>
-          <span>Showing 1 - {applicants.length} of {applicants.length} records</span>
-          <div className={styles.pagination}>
-            <button>{"< Prev"}</button>
-            <button>{"Next >"}</button>
-          </div>
-        </div>
       </div>
     </div>
   );
