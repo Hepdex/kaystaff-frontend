@@ -12,8 +12,6 @@ export default function DashboardApplications() {
     const [show, setShow] = useState(false);
     const [info, setInfo] = useState({});
     const [isOpen, setIsOpen] = useState(false);
-
-    console.log(applicants);
   
     const handleMessage = (id) => {
       setShow(true);
@@ -50,17 +48,6 @@ export default function DashboardApplications() {
         </div>
       
       </div>
-
-     
-      {/* <div className={styles.searchFilter}>
-        <div className={styles.searchBox}>
-          <FiSearch size={18} />
-          <input type="text" placeholder="Search" />
-        </div>
-        <button className={styles.filterBtn}>
-          <FiFilter size={18} /> Filter
-        </button>
-      </div> */}
 
 
       {/* Jobs Table */}
