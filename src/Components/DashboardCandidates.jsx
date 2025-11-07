@@ -113,7 +113,7 @@ export default function DashboardCandidates() {
       {showDropdown ?  <CandidateDropdown 
       setShowDropdown={() => setShowDropdown(false)} 
       viewC={() =>  handleDropdown2(candidateInfo)}
-       delCandidate={() => setisDel(true)}
+      delCandidate={() => setisDel(true)}
       
       /> : null}
       
@@ -154,17 +154,7 @@ export default function DashboardCandidates() {
           </div>
         ))}
 
-        <div className={styles.tableFooter}>
-          <p>Showing 1 - 2 of 2 records</p>
-          <div className={styles.pagination}>
-            <button className={styles.pageBtn}>
-              <FiChevronLeft /> Prev
-            </button>
-            <button className={styles.pageBtn}>
-              Next <FiChevronRight />
-            </button>
-          </div>
-        </div>
+      
       </div>
 
      {loading2 ?  <Preloader bgColor="#ffffff86" /> : null}

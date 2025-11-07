@@ -6,13 +6,17 @@ import { IoLocationOutline } from "react-icons/io5";
 import { MdEdit, MdClose, MdMoreVert } from "react-icons/md";
 import { IoMdSearch } from "react-icons/io";
 import { useState, useEffect } from "react";
-import CandidateDropdown from "./CandidateDropDown";
 import { useParams } from "react-router-dom";
 import api from "../Hooks/Api";
 import { convertCurrency } from "../utilities/ConvertCurrency";
 import useGetApplicants from "../Hooks/useGetApplicants";
 import JobDate from "./DateHandler";
 import { useNavigate } from "react-router-dom";
+import DashboardCandidateDropdown from "./DashboardCandidateDropdown";
+import CandidateModal from "./CandidateModal";
+import DeleteModal from "./DeleteModal";
+import useShortlistCandidates from "../Hooks/useShortlistCandidates";
+import { ToastContainer } from "react-toastify";
 
 
 const JobDetails = () => {
@@ -22,8 +26,15 @@ const JobDetails = () => {
   const [jobDetails, setJobDetails] = useState();
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState();
+  const [isOpen, setIsOpen] = useState(false);
+  const [isdel, setisDel] = useState(false);
+  const [candidateInfo, setCandidateInfo] = useState(false);
+   const [isToggled, setIsToggled] = useState(false);
 
-  const {applicants} = useGetApplicants();
+  
+  const {applicants, refreshApplicants} = useGetApplicants();
+  const {shortListCandidates} = useShortlistCandidates();
+
 
     useEffect(() => {
         const getJobDetails = async () => {
@@ -45,8 +56,10 @@ const JobDetails = () => {
         };
         getJobDetails();
 
+        refreshApplicants();
+
         window.scrollTo(0,0);
-    }, [])
+    }, [isToggled])
 
 
 
@@ -58,6 +71,54 @@ const JobDetails = () => {
     setOpenMenu(null);
   }
 
+  const handleDropdown2 = (info) => {
+    setCandidateInfo(info);
+    setIsOpen(true);
+   }
+
+   const openDeleteModal = (cinfo) => {
+    setisDel(true);
+    setCandidateInfo(cinfo);
+   } 
+
+
+
+   const shortListCandidateHandler = async (id, candidateID) => {
+      const status = "hired";
+      await shortListCandidates(candidateID, id, status);
+      setIsToggled(!isToggled);
+   };
+
+    
+   const deleteCandidate = async (info) => {
+
+    const id = info.id;
+    setLoading(true);
+        try {
+              const token = localStorage.getItem("token");
+              const response = await api.delete(`/admin/users/${id}`, {
+                    headers: {
+                  Authorization: `Bearer ${token}`,
+                }
+              });
+
+              setLoading(false);
+              setIsToggled(!isToggled);
+
+              notify("success", "Candidate deleted sucessfully")
+          
+            } catch (err) {
+              setError(err.response?.data?.message || "Failed to Candidates");
+
+            } finally {
+               setLoading(false);
+               setIsOpen(false);
+               setisDel(false);
+            }
+   }
+
+
+   
 
   if(loading){
     return <p>Loading...</p>
@@ -96,6 +157,20 @@ const JobDetails = () => {
           <div className={styles.salary}>{convertCurrency(jobDetails.minSalary, jobDetails.currency)} - {convertCurrency(jobDetails.maxSalary, jobDetails.currency)} {jobDetails.currency}<span>/{jobDetails.paymentInterval}</span></div>
         </div>
       </div>
+
+
+       {isOpen ? <CandidateModal 
+        isOpen={isOpen} 
+        onClose={() => setIsOpen(false)}
+        candidate={candidateInfo}
+        /> 
+        : null}
+
+      {isdel ? <DeleteModal isOpen={isdel}
+       onClose={() => setisDel(false)}
+       deleteCandidates={() => deleteCandidate(candidateInfo)}
+       type="delete this Candidate" /> : null}
+
 
       {/* --- Candidates Section --- */}
       <div className={styles.candidatesSection}>
@@ -141,7 +216,10 @@ const JobDetails = () => {
                   </div>
 
                   {openMenu === c.id && (
-                   <CandidateDropdown setShowDropdown={closeDropdown} />
+                   <DashboardCandidateDropdown setShowDropdown={closeDropdown} 
+                   viewC={() => handleDropdown2(c.Candidate)} 
+                    shortList={() => shortListCandidateHandler(c.id,  c.candidateID)}
+                   delCandidate={() => openDeleteModal(c.Candidate)} />
                   )}
                 </td>
               </tr>
@@ -150,6 +228,8 @@ const JobDetails = () => {
           </tbody>
         </table>
       </div>
+
+      <ToastContainer />
     </div>
   );
 };
