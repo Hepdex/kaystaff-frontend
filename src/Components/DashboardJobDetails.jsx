@@ -29,12 +29,13 @@ const JobDetails = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isdel, setisDel] = useState(false);
   const [candidateInfo, setCandidateInfo] = useState(false);
-   const [isToggled, setIsToggled] = useState(false);
-
-  
-  const {applicants, refreshApplicants} = useGetApplicants();
+  const [isToggled, setIsToggled] = useState(false);
+  const [isAll, setIsAll] = useState(true);
+  const [active, setActive] = useState(false);
+  const {applicants, refreshApplicants, setApplicants} = useGetApplicants();
   const {shortListCandidates} = useShortlistCandidates();
 
+  const shortListedApplicants = applicants.filter(job => job.status == "hired" && job.jobID === id);
 
     useEffect(() => {
         const getJobDetails = async () => {
@@ -81,7 +82,15 @@ const JobDetails = () => {
     setCandidateInfo(cinfo);
    } 
 
+   const showShortlistedApplicants = () => {
+      setActive(true);
+      setIsAll(false);
+   }
 
+  const showApplicants = () => {
+      setActive(false);
+      setIsAll(true);
+   }
 
    const shortListCandidateHandler = async (id, candidateID) => {
       const status = "hired";
@@ -174,10 +183,20 @@ const JobDetails = () => {
 
       {/* --- Candidates Section --- */}
       <div className={styles.candidatesSection}>
-        <div className={styles.searchBar}>
-          <IoMdSearch size={18} />
-          <input type="text" placeholder="Search candidates" />
-        </div>
+      <div className={styles.candBox}>
+          <div className={styles.searchBar}>
+            <IoMdSearch size={18} />
+            <input type="text" placeholder="Search candidates" />
+          </div>
+
+          <div className={styles.shortBox}>
+             <div className={styles.filterTabs}>
+                  <button className={isAll ? `${styles.tab} ${styles.active2}` : `${styles.tab}`} onClick={showApplicants}>All Candidates</button>
+
+                  <button className={active ? `${styles.tab}  ${styles.active2}` : `${styles.tab}`} onClick={showShortlistedApplicants}>Shortlisted ({shortListedApplicants.length})</button>
+                </div>
+          </div>
+      </div>
 
         <table className={styles.table}>
           <thead>
@@ -193,7 +212,7 @@ const JobDetails = () => {
           </thead>
 
           <tbody>
-            {applicants.map((c) =>{
+            {isAll ? applicants.map((c) =>{
               if(c.jobID === id){
                 return  <tr key={c.id}>
                 <td></td>
@@ -206,7 +225,6 @@ const JobDetails = () => {
                 <td>{c.Candidate.location}</td>
                 <td>{<JobDate isoDate={c.Candidate.createdAt} />}</td>
 
-                {/* More menu */}
                 <td className={styles.moreCell}>
                   <div
                     className={styles.moreButton}
@@ -224,7 +242,41 @@ const JobDetails = () => {
                 </td>
               </tr>
               }
-            })}
+            }) : null}
+
+
+
+              {active ? shortListedApplicants.map((c) =>{
+              if(c.jobID === id){
+                return  <tr key={c.id}>
+                <td></td>
+                <td className={styles.userCell}>
+                  <FaUserCircle size={30} className={styles.avatar} />
+                  {`${c.Candidate.firstName} ${c.Candidate.lastName}`}
+                </td>
+                <td>{c.Candidate.phoneNumber}</td>
+                <td>{c.Candidate.email}</td>
+                <td>{c.Candidate.location}</td>
+                <td>{<JobDate isoDate={c.Candidate.createdAt} />}</td>
+
+                <td className={styles.moreCell}>
+                  <div
+                    className={styles.moreButton}
+                    onClick={() => handleMenuToggle(c.id)}
+                  >
+                    <MdMoreVert className={styles.moreBtn} size={20} />
+                  </div>
+
+                  {openMenu === c.id && (
+                   <DashboardCandidateDropdown setShowDropdown={closeDropdown} 
+                   viewC={() => handleDropdown2(c.Candidate)} 
+                    shortList={() => shortListCandidateHandler(c.id,  c.candidateID)}
+                   delCandidate={() => openDeleteModal(c.Candidate)} />
+                  )}
+                </td>
+              </tr>
+              }
+            }) : null}
           </tbody>
         </table>
       </div>

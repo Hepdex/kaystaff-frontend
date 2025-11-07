@@ -1,9 +1,9 @@
-import useJobs from "../Hooks/useGetAlllJobs";
 import styles from "../Styles/RemoteJobs.module.css";
 import JobsCard from "./JobsCard";
+import { BsBox } from "react-icons/bs";
+import { FiRefreshCcw } from "react-icons/fi";
 
-export default function AvailableJobs() {
-  const { jobs, loading} = useJobs();
+export default function AvailableJobs({jobs, loading, pageCount, nextPagination, backPagination}) {
 
   if (loading) {
     return (
@@ -19,7 +19,8 @@ export default function AvailableJobs() {
     <div>
 
     <h2 className={styles.availableBoxText}>Available Jobs</h2>
-    <div className={styles.mainAvailableBox}>
+
+    {jobs.length > 0 ? <div className={styles.mainAvailableBox}>
       {jobs.map((job) => {
         if(job.active != false){
             return <JobsCard 
@@ -36,7 +37,18 @@ export default function AvailableJobs() {
         
       
       })}
-    </div>
+    </div> :  <div className={styles.errorBox}> 
+          <BsBox fontSize={80} />
+          <p>No Jobs Results</p>
+          <button onClick={() => window.location.reload()}> <FiRefreshCcw /> Refresh jobs</button>
+        </div>}
+    
+
+      {jobs.length >= 20 ?  <div className={styles.paginationBtns}>
+        <span>Showing {pageCount} - {jobs.length} of {jobs.length} records</span>
+        <button onClick={backPagination}>Back</button>
+        <button onClick={nextPagination}>Next</button>
+    </div> : null}
     </div>
   );
 }

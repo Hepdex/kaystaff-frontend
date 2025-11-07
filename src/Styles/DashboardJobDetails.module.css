@@ -201,3 +201,31 @@
    border-radius: 4px;
    cursor: pointer;
 }
+.candBox{
+  display: flex;
+}
+.shortBox button{
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  cursor: pointer;
+  color: #333;
+   transform: translateY(5px);
+}
+.shortBox button:hover{
+  background-color: #eee;
+}
+.shortBox{
+  margin-left: 20px;
+}
+.active2 {
+  background: #f2ebff !important;
+  color: #7e3af2 !important;
+  border: 1px solid #7e3af2 !important;
+}
+.tab{
+  margin-right: 20px;
+}

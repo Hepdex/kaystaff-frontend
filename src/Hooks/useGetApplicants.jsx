@@ -63,5 +63,5 @@ export default function useGetApplicants() {
   
 
 
-  return { applicants, refreshApplicants, loading, error };
+  return { applicants, refreshApplicants, setApplicants, loading, error };
 }

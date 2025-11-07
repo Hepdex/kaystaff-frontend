@@ -33,5 +33,5 @@ export default function useJobs() {
     fetchJob();
   };
 
-  return { jobs, loading, error, refreshJob, setJobs };
+  return { jobs, loading, setLoading, setJobs, error, refreshJob, setJobs };
 }
