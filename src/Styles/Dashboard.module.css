@@ -147,6 +147,9 @@
 .mobileNav{
     display: none;
 }
+.bellBox{
+    cursor: pointer;
+}
 
 @media screen and (max-width: 700px){
     .sideBar{

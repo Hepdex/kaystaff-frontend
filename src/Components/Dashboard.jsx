@@ -16,12 +16,14 @@ import { HiOutlineUser } from "react-icons/hi2";
 import useAdminInfo from "../Hooks/useAdminInfo";
 import { CiMenuBurger } from "react-icons/ci";
 import { useState} from "react";
+import { useNavigate } from "react-router-dom";
 
 
 export default function Dashboard(props){
 
     const {admin} = useAdminInfo();
     const [isNav, setIsNav] = useState(false);
+    const navigate = useNavigate();
    
     return <div className={styles.dashboardBox}>
 
@@ -31,7 +33,7 @@ export default function Dashboard(props){
             <div className={styles.headUser}>
                 <EmailAvatar email={admin.email} />
                 
-                <FaRegBell className={styles.bellBox} fontSize={30} fill="#ccc"/>
+                <FaRegBell className={styles.bellBox} fontSize={30} fill="#ccc" onClick={() => navigate("/dashboard/messages")}/>
             </div>
 
             <div className={styles.mobileNav}>
