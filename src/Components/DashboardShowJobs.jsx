@@ -153,7 +153,7 @@ export default function DashboardShowJobs() {
           </div>
         ))}
 
-        <div className={styles.tableFooter}>
+        {/* <div className={styles.tableFooter}>
           <p>Showing 1 - 2 of 2 records</p>
           <div className={styles.pagination}>
             <button className={styles.pageBtn}>
@@ -163,7 +163,7 @@ export default function DashboardShowJobs() {
               Next <FiChevronRight />
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
 
       <ToastContainer />

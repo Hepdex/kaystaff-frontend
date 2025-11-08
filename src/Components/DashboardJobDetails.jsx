@@ -184,15 +184,14 @@ const JobDetails = () => {
       {/* --- Candidates Section --- */}
       <div className={styles.candidatesSection}>
       <div className={styles.candBox}>
-          <div className={styles.searchBar}>
+          {/* <div className={styles.searchBar}>
             <IoMdSearch size={18} />
             <input type="text" placeholder="Search candidates" />
-          </div>
+          </div> */}
 
           <div className={styles.shortBox}>
              <div className={styles.filterTabs}>
                   <button className={isAll ? `${styles.tab} ${styles.active2}` : `${styles.tab}`} onClick={showApplicants}>All Candidates</button>
-
                   <button className={active ? `${styles.tab}  ${styles.active2}` : `${styles.tab}`} onClick={showShortlistedApplicants}>Shortlisted ({shortListedApplicants.length})</button>
                 </div>
           </div>

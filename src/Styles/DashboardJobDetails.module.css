@@ -46,8 +46,6 @@
   border-radius: 6px;
 }
 
-
-
 .closed {
   background: rgb(131, 131, 131);
   color: #555;
@@ -213,13 +211,14 @@
   background-color: #fff;
   cursor: pointer;
   color: #333;
-   transform: translateY(5px);
+  transform: translateY(5px);
 }
 .shortBox button:hover{
   background-color: #eee;
 }
 .shortBox{
-  margin-left: 20px;
+  margin-right: 20px;
+  margin: 10px 0;
 }
 .active2 {
   background: #f2ebff !important;

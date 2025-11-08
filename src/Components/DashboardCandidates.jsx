@@ -89,7 +89,7 @@ export default function DashboardCandidates() {
       </div>
 
       {/* Search + Filter */}
-      <div className={styles.searchFilter}>
+      {/* <div className={styles.searchFilter}>
         <div className={styles.searchBox}>
           <FiSearch size={18} />
           <input type="text" placeholder="Search" />
@@ -97,7 +97,7 @@ export default function DashboardCandidates() {
         <button className={styles.filterBtn}>
           <FiFilter size={18} /> Filter
         </button>
-      </div>
+      </div> */}
 
       {/* Jobs Table */}
       <div className={styles.tableContainer}>
