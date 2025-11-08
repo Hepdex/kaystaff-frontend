@@ -2,10 +2,10 @@ import styles from "../Styles/DropdownModal.module.css";
 import { CiBoxList } from "react-icons/ci";
 import { GoTrash } from "react-icons/go";
 
-export default function MessageDropdown({setShowDropdown}) {
+export default function MessageDropdown({setShowDropdown, handleShowMessage, setIsDel}) {
   return (
     <div className={styles.dropBox} onMouseLeave={() => setShowDropdown()}>    
-        <div className={styles.dropCard}>
+        <div className={styles.dropCard} onClick={handleShowMessage}>
             <div className={styles.dropIcon}>
                 <CiBoxList />
             </div>
@@ -16,7 +16,7 @@ export default function MessageDropdown({setShowDropdown}) {
         </div>
 
 
-         <div className={styles.dropCard}>
+         <div className={styles.dropCard} onClick={() => setIsDel(true)}>
             <div className={styles.dropIcon}>
                 <GoTrash />
             </div>

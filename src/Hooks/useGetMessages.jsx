@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import api from "./Api";
 
 export default function useGetMessages() {
@@ -6,8 +6,7 @@ export default function useGetMessages() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  useEffect(() => {
-    const getMessages = async () => {
+  const getMessages = useCallback(async () => {
       try {
         const token = localStorage.getItem("token");
         const response = await api.get("/admin/messages", {
@@ -22,10 +21,19 @@ export default function useGetMessages() {
       } finally {
         setLoading(false);
       }
-    };
-
-    getMessages();
+  
   }, []);
 
-  return { messages, loading, error };
+
+  useEffect(() => {
+   getMessages();
+  }, []);
+
+
+    const refreshMessages = () => {
+      getMessages();
+    };
+  
+
+  return { messages, refreshMessages, loading, error };
 }

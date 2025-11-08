@@ -150,7 +150,6 @@ export default function DashboardJobs() {
 
     const deleteJobs = async (id) => {
         setLoading2(true);
-
         try {
               const token = localStorage.getItem("token");
               const response = await api.delete(`/admin/jobs/${id}`, {
@@ -246,7 +245,7 @@ export default function DashboardJobs() {
         <DeleteModal type="delete this job" 
           isOpen={isOpen} 
           onClose={() => setIsOpen(false)}
-          deleteJobs={() => deleteJobs(jobInfo.id)}
+          deleteCandidates={() => deleteJobs(jobInfo.id)}
          />
 
      

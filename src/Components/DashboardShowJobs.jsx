@@ -128,7 +128,7 @@ export default function DashboardShowJobs() {
         <DeleteModal type="delete this job" 
           isOpen={isOpen} 
           onClose={() => setIsOpen(false)}
-          deleteJobs={() => deleteJobs(jobInfo.id)}
+          deleteCandidates={() => deleteJobs(jobInfo.id)}
          />
 
         {jobs.map((job, idx) => (

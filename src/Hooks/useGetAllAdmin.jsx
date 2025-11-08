@@ -6,7 +6,6 @@ export default function useGetAllAdmin() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   
-
 const fetchAdmins = useCallback(async () => {
       try {
         const token = localStorage.getItem("token");
@@ -18,7 +17,6 @@ const fetchAdmins = useCallback(async () => {
         setAdminRoles(response.data);
       } catch (err) {
         setError(err.response?.data?.message || "Failed to load admins");
-        console.log(err.response?.data?.message || "Failed to load admins")
       } finally {
         setLoading(false);
       }

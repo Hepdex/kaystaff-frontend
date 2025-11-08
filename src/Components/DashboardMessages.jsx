@@ -1,31 +1,52 @@
 import styles from "../Styles/DashJobs.module.css";
-import { FiSearch, FiFilter, FiChevronLeft, FiChevronRight } from "react-icons/fi";
-import { useNavigate } from "react-router-dom";
 import useGetMessages from "../Hooks/useGetMessages";
 import MessageDropdown from "./MessageDropdown";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import MessagesModal from "./MssagesModal";
+import useReadMessages from "../Hooks/useReadMessage";
+import useDeleteMessages from "../Hooks/useDeleteMessage";
+import DeleteModal from "../Components/DeleteModal";
+import Preloader from "../Components/Preloader";
 
 
 export default function DashboardMessages() {
     
-    const navigate = useNavigate();
-    const { messages, loading} = useGetMessages();
+    const { messages, refreshMessages, loading} = useGetMessages();
+    const { deleteMessage} = useDeleteMessages();
+    const { readMessage} = useReadMessages();
     const [show, setShow] = useState(false);
     const [info, setInfo] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
+    const [isDel, setIsDel] = useState(false);
+    const [loading2, setLoading2] = useState(false);
+    const [isToggled, setIsToggled] = useState(false);
 
-    const showDropdown = (id) => {
+    useEffect(() => {
+      refreshMessages();
+    }, [isOpen, isToggled])
+
+    const showDropdown = async (info) => {
       setShow(true);
-      setInfo(id);
-    };
-
-    const handleShowMessage = (info) => {
-      setIsOpen(true);
       setInfo(info);
     };
 
+    const handleShowMessage = async (info) => {
+      setIsOpen(true);
+      setInfo(info);
+      await readMessage(info.id);
+    };
 
+    const deleteMessages = async (info) => {
+      setIsDel(false);
+      setLoading2(true);
+      
+      await deleteMessage(info.id)
+      .then(() => {
+        setLoading2(false);
+        setIsToggled(!isToggled);
+      })
+    }
+  
     if(loading){
         return <div>Loading..</div>
     }
@@ -51,7 +72,6 @@ export default function DashboardMessages() {
         </div>
       </div>
 
-  
 
       {/* Jobs Table */}
       <div className={styles.tableContainer}>
@@ -63,7 +83,11 @@ export default function DashboardMessages() {
           <span>MESSAGE</span>
         </div>
 
-        {show ? <MessageDropdown setShowDropdown={() => setShow(false)} /> : null}
+        {show ? <MessageDropdown 
+        setShowDropdown={() => setShow(false)} 
+        handleShowMessage={() => handleShowMessage(info)}
+        setIsDel={setIsDel}
+        /> : null}
 
           
           {isOpen ? <MessagesModal 
@@ -72,6 +96,13 @@ export default function DashboardMessages() {
           candidate={info}
           /> 
           : null}
+
+          <DeleteModal 
+          isOpen={isDel} 
+          type="delete this message"
+          onClose={() => setIsDel(false)}
+          deleteCandidates={() => deleteMessages(info)}
+           />
 
         
         {messages.map((message, idx) => (
@@ -93,10 +124,11 @@ export default function DashboardMessages() {
             <div className={styles.jobDept}>{message.message}</div>
             </div>
            
-            <div className={styles.more} onClick={() => showDropdown(message.id)}>⋯</div>
+            <div className={styles.more} onClick={() => showDropdown(message)}>⋯</div>
           </div>
           ))}
 
+          {loading2 ? <Preloader /> : null}
           
       </div>
     </div>
