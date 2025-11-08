@@ -10,6 +10,8 @@ import api from "../Hooks/Api";
 import notify from "../Components/Notify";
 import { ToastContainer } from "react-toastify";
 import Preloader from "../Components/Preloader";
+import Error from "./Error";
+import DashSortDropdown from "./DashSortDropdown";
 
 export default function DashboardJobs() {
     
@@ -20,6 +22,10 @@ export default function DashboardJobs() {
     const [isOpen, setIsOpen] = useState(false);
     const [isToggled, setIsToggled] = useState(false);
     const [loading2, setLoading2] = useState(false);
+    const [searchCountry, setSearchCountry]  = useState("");
+    const [open, setOpen] = useState(false);
+    const [country, setCountry] = useState("");
+    const [department, setDepartment] = useState("");
 
     const [isAll, setIsAll] = useState(true);
     const [isActive, setActive] = useState(false);
@@ -36,7 +42,7 @@ export default function DashboardJobs() {
     const activeJobs = filterActiveJobs(jobs);
     const inActivejobs = filterInactiveJobs(jobs);
 
-    
+
   useEffect(() => {
    refreshJob();
 
@@ -59,7 +65,6 @@ export default function DashboardJobs() {
       navigate(`/dashboard/job-detail/${id}`)
     }
     
-
     const getAllJobs = () => {
         setJobs(jobs);
         setIsToggled(!isToggled);
@@ -83,6 +88,33 @@ export default function DashboardJobs() {
       setNotActve(true);
     };
 
+
+    const handleJobSearch = async (value) => {
+            try {
+            const response = await api.get(`/jobs?country=${searchCountry}&jobTitle=${value}`);
+            setJobs(response.data);
+            console.log(response.data);
+            } catch (err) {
+                console.log(err.response?.data?.message || "Failed to load Jobs");
+            } finally {
+           }
+    };
+
+    const handleSearchByCountry = async (e) => {
+      e.preventDefault();
+
+          try {
+            const response = await api.get(`/jobs?country=${country}&deparment=${department}`);
+            setJobs(response.data);
+            console.log(response.data);
+            } catch (err) {
+                console.log(err.response?.data?.message || "Failed to load Jobs");
+            } finally {
+            
+            }
+    }
+
+
     const toggleJobActive = async (id) => {
 
       const jobID = id;
@@ -94,7 +126,7 @@ export default function DashboardJobs() {
                 jobID
                 }, 
                 {
-                    headers: {
+                headers: {
               Authorization: `Bearer ${token}`,
             },
               });
@@ -118,6 +150,7 @@ export default function DashboardJobs() {
 
     const deleteJobs = async (id) => {
         setLoading2(true);
+
         try {
               const token = localStorage.getItem("token");
               const response = await api.delete(`/admin/jobs/${id}`, {
@@ -171,11 +204,21 @@ export default function DashboardJobs() {
       <div className={styles.searchFilter}>
         <div className={styles.searchBox}>
           <FiSearch size={18} />
-          <input type="text" placeholder="Search" />
+          <input type="text" placeholder="Search" onChange={(e) => handleJobSearch(e.target.value)} />
         </div>
-        <button className={styles.filterBtn}>
+        <button className={styles.filterBtn} onClick={() => setOpen(!open)}>
           <FiFilter size={18} /> Filter
+        
         </button>
+          <DashSortDropdown 
+          open={open} 
+          country={country} 
+          department={department}
+          setCountry={setCountry}
+          setOpen={setOpen}
+          setDepartment={setDepartment}
+          handleSearchByCountry={handleSearchByCountry}
+           />
       </div>
 
       {/* Jobs Table */}
@@ -207,7 +250,7 @@ export default function DashboardJobs() {
          />
 
      
-        {isAll ? jobs.map((job, idx) => (
+        {isAll && jobs.length > 0 ? jobs.map((job, idx) => (
           <div key={idx}>
           
           <div className={styles.tableRow} onClick={() => goToJobDetails(job.id)}>
@@ -229,11 +272,11 @@ export default function DashboardJobs() {
             
             <div className={styles.more} onClick={() => handleShowDropDown2(job)}>⋯</div>
           </div>
-        )) : null}
+        )) : jobs.length <= 0 ? <Error msg="No Jobs Result" /> : null}
 
 
 
-         {isActive ? activeJobs.map((job, idx) => (
+         {isActive && activeJobs.length > 0 ? activeJobs.map((job, idx) => (
           <div key={idx}>
           
           <div className={styles.tableRow} onClick={() => goToJobDetails(job.id)}>

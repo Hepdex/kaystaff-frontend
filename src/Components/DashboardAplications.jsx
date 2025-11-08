@@ -1,5 +1,4 @@
 import styles from "../Styles/DashJobs.module.css";
-import { FiSearch, FiFilter, FiChevronLeft, FiChevronRight } from "react-icons/fi";
 import useGetApplicants from "../Hooks/useGetApplicants";
 import ApplicationDropdown from "./ApplicationDropdown";
 import { useState } from "react";
@@ -91,18 +90,6 @@ export default function DashboardApplications() {
             <div className={styles.more} onClick={() => handleMessage(message)}>⋯</div>
           </div>
           ))}
-
-          <div className={styles.tableFooter}>
-          <p>Showing 1 - 2 of 2 records</p>
-          <div className={styles.pagination}>
-            <button className={styles.pageBtn}>
-              <FiChevronLeft /> Prev
-            </button>
-            <button className={styles.pageBtn}>
-              Next <FiChevronRight />
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

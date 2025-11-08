@@ -81,10 +81,15 @@ export default function AddJob() {
             required
           >
             <option value="">Select department</option>
+            <option>Graphics & Web Design</option>
             <option>Media & Marketing</option>
             <option>Engineering</option>
             <option>Finance</option>
             <option>Operations</option>
+            <option>Healthcare</option>
+            <option>HR & Recruitment</option>
+            <option>Finance</option>
+            <option>Legal</option>
           </select>
         </div>
       </section>

@@ -1,0 +1,21 @@
+.errorBox{
+    text-align: center;
+    margin: 40px auto;
+}
+.errorBox svg{
+    fill: #7b3fe4;
+}
+.errorBox p{
+    font-weight: 500;
+    font-size: 20px;
+    color: #001a4c;
+    margin: 10px 0;
+}
+.errorBox button{
+    background-color: transparent;
+    color: #1b50b3;
+    border: none;
+    font-size: 18px;
+    margin: 10px 0;
+    cursor: pointer;
+}

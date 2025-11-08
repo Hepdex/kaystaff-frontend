@@ -1,0 +1,64 @@
+.dropdownContainer {
+  position: relative;
+  display: inline-block;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.trigger {
+  padding: 8px 14px;
+  background-color: #0077ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.dropdownMenu {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  padding: 12px;
+  width: 220px;
+  z-index: 10;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.field label {
+  font-size: 14px;
+  color: #333;
+}
+
+.field select {
+  padding: 6px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+.btn{
+    display: flex;
+    align-items: center;
+}
+.btn button{
+    padding: 10px 30px;
+    border: none;
+    margin-right: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-family: 'Segoe UI', sans-serif;
+}
+.btnReset{
+    background-color: #eee;
+}
+.btnApply{
+    background-color: #7e3af2;
+    color: #fff;
+}

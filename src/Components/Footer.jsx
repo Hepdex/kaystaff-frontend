@@ -39,7 +39,7 @@ export default function Footer(){
        
         <div className={styles.iconBox}>
             <a href="https://www.facebook.com/profile.php?id=61582561282294"><FaFacebook /></a>
-            <a href="https://www.instagram.com/kaystaff_llc/"><RiInstagramFill /></a>
+            <a href="https://www.instagram.com/kaystaffhq/"><RiInstagramFill /></a>
             <a href="https://x.com/kaystaff_llc"><FaXTwitter  /></a>
             <a href="https://www.linkedin.com/company/kaystaff/?viewAsMember=true"><FaLinkedin   /></a>
         </div>
