@@ -1,5 +1,4 @@
 import styles from "../Styles/RemoteJobs.module.css";
-import { RiShareForwardLine } from "react-icons/ri";
 import { IoPaperPlaneOutline } from "react-icons/io5";
 import { MdOutlineRadioButtonChecked } from "react-icons/md";
 import { useNavigate } from "react-router-dom";
@@ -35,7 +34,7 @@ export default function JobsCard({title, active, minPrice, maxPrice, currency, d
                     <p>{ convertCurrency(minPrice)} - {convertCurrency(maxPrice)} ({currency}) </p>
 
                     <div className={styles.boxMain}>
-                        <p><RiShareForwardLine fill="001a4c" /> Share</p>
+                        {/* <p><RiShareForwardLine fill="001a4c" /> Share</p> */}
                         <p onClick={() => navigate(`/job-detail/${id}`)}><IoPaperPlaneOutline fill="green" /> Apply</p>
                     </div>
                 </div>

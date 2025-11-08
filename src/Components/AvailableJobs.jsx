@@ -3,6 +3,7 @@ import JobsCard from "./JobsCard";
 import { BsBox } from "react-icons/bs";
 import { FiRefreshCcw } from "react-icons/fi";
 
+
 export default function AvailableJobs({jobs, loading, pageCount, nextPagination, backPagination}) {
 
   if (loading) {
@@ -20,6 +21,7 @@ export default function AvailableJobs({jobs, loading, pageCount, nextPagination,
 
     <h2 className={styles.availableBoxText}>Available Jobs</h2>
 
+
     {jobs.length > 0 ? <div className={styles.mainAvailableBox}>
       {jobs.map((job) => {
         if(job.active != false){
@@ -32,6 +34,7 @@ export default function AvailableJobs({jobs, loading, pageCount, nextPagination,
         minPrice={job.minSalary}
         maxPrice={job.maxSalary}
         currency={job.currency}
+    
         />
         }
         

@@ -12,6 +12,7 @@ import DeleteModal from "../Components/DeleteModal";
 import useDeleteAdmin from "../Hooks/useDeleteAdmin";
 
 
+
 const RegisterAdmin = () => {
   const [openMenu, setOpenMenu] = useState(null);
   const [isModal, setIsModal] = useState(false);

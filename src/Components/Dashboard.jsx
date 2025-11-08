@@ -14,12 +14,14 @@ import EmailAvatar from "./EmailAvatar";
 import { Outlet} from "react-router-dom";
 import { HiOutlineUser } from "react-icons/hi2";
 import useAdminInfo from "../Hooks/useAdminInfo";
+import { CiMenuBurger } from "react-icons/ci";
+import { useState} from "react";
 
 
 export default function Dashboard(props){
 
     const {admin} = useAdminInfo();
-
+    const [isNav, setIsNav] = useState(false);
    
     return <div className={styles.dashboardBox}>
 
@@ -29,15 +31,22 @@ export default function Dashboard(props){
             <div className={styles.headUser}>
                 <EmailAvatar email={admin.email} />
                 
-                <FaRegBell fontSize={30} fill="#ccc"/>
+                <FaRegBell className={styles.bellBox} fontSize={30} fill="#ccc"/>
+            </div>
+
+            <div className={styles.mobileNav}>
+                <CiMenuBurger onClick={() => setIsNav(!isNav)} fontSize={30}/>
             </div>
         </div>
 
         <div className={styles.mainDashboard}>
-            <div className={styles.sideBar}>
+
+
+            <div className={isNav ? `${styles.sideBar}  ${styles.sideActive}` : `${styles.sideBar}`}>
                 
                     <div className={styles.dashboardLinks}>
                         <NavLink
+                        onClick={() => setIsNav(false)}
                         className={({ isActive }) =>
                         isActive ? `${styles.active}` : ""
                         }
@@ -45,6 +54,7 @@ export default function Dashboard(props){
                          </NavLink>
 
                            <NavLink 
+                            onClick={() => setIsNav(false)}
                         className={({ isActive }) =>
                         isActive ? `${styles.active}` : ""
                         }
@@ -52,6 +62,7 @@ export default function Dashboard(props){
                         </NavLink>
 
                         <NavLink 
+                         onClick={() => setIsNav(false)}
                         className={({ isActive }) =>
                         isActive ? `${styles.active}` : ""
                         }
@@ -59,30 +70,38 @@ export default function Dashboard(props){
                         </NavLink>
 
                         <NavLink
+                         onClick={() => setIsNav(false)}
                           className={({ isActive }) =>
                         isActive ? `${styles.active}` : ""
                         }
                          to="/dashboard/jobs" end> <HiOutlineBriefcase fontSize={20}/> <p> Jobs</p>
                          </NavLink>
 
-                        <NavLink className={({ isActive }) =>
+                        <NavLink 
+                         onClick={() => setIsNav(false)}
+                        className={({ isActive }) =>
                         isActive ? `${styles.active}` : ""
                         } to="/dashboard/candidates" end><TbUserSquareRounded fontSize={20}/> <p> Candidates</p>
                         </NavLink>
 
                         <NavLink 
+                         onClick={() => setIsNav(false)}
                             className={({ isActive }) =>
                         isActive ? `${styles.active}` : ""
                         }
                         to="/dashboard/applications" end><FaRegFileAlt fontSize={20}/> <p>Applications</p>
                         </NavLink>
 
-                        <NavLink className={({ isActive }) =>
+                        <NavLink
+                         onClick={() => setIsNav(false)} 
+                        className={({ isActive }) =>
                         isActive ? `${styles.active}` : ""
                         } to="/dashboard/requirements" end><MdOutlineEditNote fontSize={28}/> <p>Requiremets</p>
                         </NavLink>
 
-                        <NavLink className={({ isActive }) =>
+                        <NavLink 
+                         onClick={() => setIsNav(false)}
+                        className={({ isActive }) =>
                         isActive ? `${styles.active}` : ""
                         } to="/dashboard/messages" end><AiOutlineMessage fontSize={20}/> <p>Messages</p></NavLink>
 
@@ -91,6 +110,11 @@ export default function Dashboard(props){
                         }  onClick={props.logOut}><IoLogOutOutline fontSize={22}/> <p> Sign Out</p></NavLink>
                     </div>
             </div>
+
+
+
+
+            
 
 
             <div className={styles.mainBox}>

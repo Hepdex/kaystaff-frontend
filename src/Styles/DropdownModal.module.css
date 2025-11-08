@@ -29,3 +29,10 @@
 .dropCard p{
     font-size: 14px;
 }
+
+@media screen and (max-width: 700px){
+    .dropBox{
+        width: 40%;
+        right: 60px;
+    }
+}

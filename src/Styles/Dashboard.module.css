@@ -9,7 +9,7 @@
 .mainDashboard{
     display: flex;
 }
-.sideBar{
+.sideBar, .sideBar2{
     background-color: #001a4c;
     padding: 15px;
     width: 17%;
@@ -143,4 +143,48 @@
      color: #656262;
      font-size: 25px;
      margin-right: 5px;
+}
+.mobileNav{
+    display: none;
+}
+
+@media screen and (max-width: 700px){
+    .sideBar{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 60%;
+        z-index: 20000;
+        display: none;
+        height: 100vh;
+    }
+    .sideBar2{
+            position: fixed;
+        top: 0;
+        left: 0;
+        width: 60%;
+        z-index: 20000;
+        height: 100vh;
+    }
+    .sideActive{
+        display: block !important;
+    }
+    .cardBox{
+        display: grid;
+        grid-gap: 10px;
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .mainBox{
+        width: 100%;
+        padding: 15px;
+    }
+    .headUser{
+        display: none;
+    }
+    .dashboardHeader{
+        padding: 10px;
+    }
+    .dashboardMainBox{
+        padding: 10px;
+    }
 }

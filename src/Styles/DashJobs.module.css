@@ -129,7 +129,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
   overflow: hidden;
   overflow-y: auto;
-   height: 60vh;
+  height: 60vh;
 }
 
 .tableHeader {
@@ -231,4 +231,201 @@
 
 .pageBtn:hover {
   background: #f8f8f8;
+}
+
+
+@media screen and (max-width: 700px){
+  /* .tableContainer{
+   
+    overflow-x: scroll;
+    width: 500px;
+  } */
+
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;                 /* Enables horizontal scroll */
+  -webkit-overflow-scrolling: touch; /* Smooth scroll on mobile */
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+/* ================================
+   Table Layout
+   ================================ */
+.tableHeader,
+.tableRow {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr 1fr 40px; /* Keep ⋯ column fixed width */
+  align-items: center;
+  min-width: 950px; /* Force horizontal scroll on small screens */
+  padding: 12px 16px;
+}
+
+.tableHeader {
+  background: #f8f9fa;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #333;
+  border-bottom: 1px solid #ddd;
+}
+
+.tableHeader span:last-child {
+  text-align: center;
+}
+
+/* ================================
+   Rows
+   ================================ */
+.tableRow {
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.tableRow:hover {
+  background: #f9f9f9;
+}
+
+/* ================================
+   Job Info (first column)
+   ================================ */
+.jobInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.jobTitle {
+  font-weight: 500;
+  color: #111;
+  margin: 0;
+}
+
+.jobMeta {
+  font-size: 0.85rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* ================================
+   Status
+   ================================ */
+.jobStatus {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #28a745; /* Green for Open */
+}
+
+.jobStatus.closed .dot {
+  background: #dc3545; /* Red for Closed */
+}
+
+/* ================================
+   Other Columns
+   ================================ */
+.jobApps,
+.jobDept,
+.jobDate {
+  font-size: 0.9rem;
+  color: #444;
+  white-space: nowrap; /* Prevent text wrapping */
+}
+
+/* ================================
+   More Options (⋯)
+   ================================ */
+.more {
+  right: -550px;
+  width: 30%;
+}
+
+.more:hover {
+  opacity: 0.6;
+}
+
+/* ================================
+   Footer
+   ================================ */
+.tableFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: #666;
+  border-top: 1px solid #eee;
+  min-width: 950px; /* Matches header width */
+}
+
+.pagination {
+  display: flex;
+  gap: 8px;
+}
+
+.pageBtn {
+  background: #f8f9fa;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 0.2s ease;
+}
+
+.pageBtn:hover {
+  background: #e9ecef;
+}
+
+/* ================================
+   Scrollbar Styling (optional)
+   ================================ */
+.tableContainer::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 10px;
+}
+
+.tableContainer::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+/* ================================
+   Responsive Tweaks
+   ================================ */
+@media (max-width: 768px) {
+  .tableHeader span {
+    font-size: 0.8rem;
+  }
+
+  .tableRow {
+    font-size: 0.85rem;
+  }
+
+  .tableFooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pagination {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 }

@@ -11,8 +11,6 @@ export default function DashboardMain(){
   const { admin} = useAdmin();
 
    
-
-
     return <>
                     <div className={styles.cardBox}>
                     <div className={styles.cardBoxInfo}>
