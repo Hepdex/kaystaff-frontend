@@ -3,6 +3,7 @@ import useRequirements from "../Hooks/useGetRequirements";
 import RequirementsDropdown from "./RequirementDropdown";
 import { useState } from "react";
 import RequirementsModal from "./RequirementsModal";
+import DeleteModal from "../Components/DeleteModal";
 
 export default function DashboardRequirements() {
     
@@ -10,6 +11,7 @@ export default function DashboardRequirements() {
     const [show, setShow] = useState(false);
     const [info, setInfo] = useState({});
     const [isOpen, setIsOpen] = useState(false);
+    const [isDel, setIsDel] = useState(false);
 
     const handleShow = (id) => {
       setShow(true);
@@ -57,7 +59,12 @@ export default function DashboardRequirements() {
         </div>
         
 
-       {show ?  <RequirementsDropdown setShowDropdown={() => setShow(false)} /> : null}
+       {show ?  <RequirementsDropdown 
+       setShowDropdown={() => setShow(false)}
+        viewC={() => handleOpenModal(info)}
+        setIsDel={() => setIsDel(true)}
+        /> 
+       : null}
 
           {isOpen ? <RequirementsModal 
           isOpen={isOpen} 
@@ -65,6 +72,11 @@ export default function DashboardRequirements() {
           candidate={info}
           /> 
           : null}
+
+          <DeleteModal 
+          isOpen={isDel} 
+          type="delete this requirement"
+          onClose={() => setIsDel(false)} />
 
         {requirements.map((message, idx) => (
           <div key={idx}>
